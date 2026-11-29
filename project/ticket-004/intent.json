@@ -1,0 +1,185 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-004",
+  "summary": "Adopt wellmanifest/new-project 0.20.168 terminal lease settlement",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-004/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".githooks/pre-commit",
+    ".githooks/pre-push",
+    ".governance/agent_host_check.py",
+    ".governance/bootstrap_adoption_split.py",
+    ".governance/bootstrap_packaging_scope.py",
+    ".governance/branch_intent_reconciliation.py",
+    ".governance/branch_lifecycle_check.py",
+    ".governance/change-lease.schema.json",
+    ".governance/change_lease_check.py",
+    ".governance/check_required_checks.py",
+    ".governance/continuity_namespace.py",
+    ".governance/controller_store_compaction.py",
+    ".governance/decision_record.py",
+    ".governance/docs/information/continuity-namespaces.md",
+    ".governance/error/GOV-CHANGE-LEASE.md",
+    ".governance/error/GOV-IDLE-TAKEOVER.md",
+    ".governance/error/GOV-TICKET-ALLOCATION.md",
+    ".governance/error/GOV-WORK-CONTINUITY.md",
+    ".governance/error/GOV-WORK-START.md",
+    ".governance/generate_required_checks.py",
+    ".governance/governance_check.py",
+    ".governance/idle_takeover.py",
+    ".governance/legacy_terminal_retirement.py",
+    ".governance/managed-copies.json",
+    ".governance/manifest.base.json",
+    ".governance/manifest.json",
+    ".governance/manifest.lock.json",
+    ".governance/owner_handoff.py",
+    ".governance/package-manifest.json",
+    ".governance/policy-dsl.lock.json",
+    ".governance/policy_dsl_check.py",
+    ".governance/precommit_standard_update.py",
+    ".governance/prune_merged_worktrees.py",
+    ".governance/remediation_intent.py",
+    ".governance/repository_policy.py",
+    ".governance/required-checks.schema.json",
+    ".governance/standard-adoption.schema.json",
+    ".governance/standard-packs.json",
+    ".governance/terminal-receipt-registry.schema.json",
+    ".governance/terminal_lease_release.py",
+    ".governance/ticket-activity.json",
+    ".governance/ticket-activity.schema.json",
+    ".governance/ticket_activity.py",
+    ".governance/ticket_recovery.py",
+    ".governance/ticket_restoration.py",
+    ".governance/ticket_storage.py",
+    ".governance/work_continuity.py",
+    ".governance/work_start_check.py",
+    ".governance/worktree_overlap_check.py",
+    "AGENTS.md",
+    "project/new-ticket.sh",
+    "scripts/install-agent-hosts.sh"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "0a81334ce0d04a3adac26070597c95ceb44c42c4",
+    "architecture": {
+      "components": [
+        {
+          "name": "immutable-standard-adoption",
+          "paths": [
+            ".githooks/pre-commit",
+            ".githooks/pre-push",
+            ".governance/agent_host_check.py",
+            ".governance/bootstrap_adoption_split.py",
+            ".governance/bootstrap_packaging_scope.py",
+            ".governance/branch_intent_reconciliation.py",
+            ".governance/branch_lifecycle_check.py",
+            ".governance/change-lease.schema.json",
+            ".governance/change_lease_check.py",
+            ".governance/check_required_checks.py",
+            ".governance/continuity_namespace.py",
+            ".governance/controller_store_compaction.py",
+            ".governance/decision_record.py",
+            ".governance/docs/information/continuity-namespaces.md",
+            ".governance/error/GOV-CHANGE-LEASE.md",
+            ".governance/error/GOV-IDLE-TAKEOVER.md",
+            ".governance/error/GOV-TICKET-ALLOCATION.md",
+            ".governance/error/GOV-WORK-CONTINUITY.md",
+            ".governance/error/GOV-WORK-START.md",
+            ".governance/generate_required_checks.py",
+            ".governance/governance_check.py",
+            ".governance/idle_takeover.py",
+            ".governance/legacy_terminal_retirement.py",
+            ".governance/managed-copies.json",
+            ".governance/manifest.base.json",
+            ".governance/manifest.json",
+            ".governance/manifest.lock.json",
+            ".governance/owner_handoff.py",
+            ".governance/package-manifest.json",
+            ".governance/policy-dsl.lock.json",
+            ".governance/policy_dsl_check.py",
+            ".governance/precommit_standard_update.py",
+            ".governance/prune_merged_worktrees.py",
+            ".governance/remediation_intent.py",
+            ".governance/repository_policy.py",
+            ".governance/required-checks.schema.json",
+            ".governance/standard-adoption.schema.json",
+            ".governance/standard-packs.json",
+            ".governance/terminal-receipt-registry.schema.json",
+            ".governance/terminal_lease_release.py",
+            ".governance/ticket-activity.json",
+            ".governance/ticket-activity.schema.json",
+            ".governance/ticket_activity.py",
+            ".governance/ticket_recovery.py",
+            ".governance/ticket_restoration.py",
+            ".governance/ticket_storage.py",
+            ".governance/work_continuity.py",
+            ".governance/work_start_check.py",
+            ".governance/worktree_overlap_check.py",
+            "AGENTS.md",
+            "project/new-ticket.sh",
+            "scripts/install-agent-hosts.sh"
+          ]
+        }
+      ],
+      "dataChanges": [
+        {
+          "component": "immutable-standard-adoption",
+          "description": "Immutable standard package and adoption lock",
+          "kind": "component-local-state"
+        }
+      ],
+      "decision": "Native allocation independently recomputes the exact published package and target state. Only its closed adoption paths are admitted; protected authority remains separate.",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert through protected review; preserve the previous immutable adoption pin.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 15,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "complexity": "L",
+    "estimatedMinutes": 120,
+    "nonGoals": [
+      "Allocation grants no editing or publication authority",
+      "Preserve local overrides and unrelated implementation"
+    ],
+    "outcome": "Adopt the complete verified immutable wellmanifest/new-project package.",
+    "runtimeDependencies": [],
+    "standardAdoption": {
+      "fromRevision": "3926cecf965cd03a39cc992aa40bf82ae2e97a13",
+      "sourceRepository": "wellmanifest/new-project",
+      "toRevision": "b7d2de9ad8d1e993262d99cd92d89dfede23a116"
+    },
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "criterion": "AC-01",
+        "evidence": "Complete immutable package, exact-base scope and independent protected publication"
+      }
+    ]
+  }
+}
