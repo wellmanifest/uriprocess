@@ -28,7 +28,7 @@ strict_json_loads = _urp_io.strict_json_loads
 validate_uri = _urp_io.validate_uri
 
 STANDARD_ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 MAX_BYTES = _urp_io.MAX_BYTES
 MAX_ENTRIES = _urp_io.MAX_ENTRIES
 

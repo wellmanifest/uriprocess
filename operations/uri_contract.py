@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover - direct operations sys.path import
         strict_json_loads,
     )
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 
 def _is_forbidden_uri_char(ch: str) -> bool:

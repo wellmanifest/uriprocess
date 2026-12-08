@@ -1,14 +1,14 @@
 {
   "schema": "wellmanifest.uriprocess/bundle/v1",
   "standard": "wellmanifest/uriprocess",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "files": {
-    "VERSION": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
-    "policy.json": "ad5d265d2263f5c83ea9bcb0390cdaa3187ff69590aaa4377866e8811fd49a20",
+    "VERSION": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
+    "policy.json": "ffbc5b97111194387f392a85700c4c32ea9137317412f283cb56d1ba302d39d3",
     "schemas/package.schema.json": "b38c752f1529992d5032d1fe32979d6321159025323f306c514022bbbc210f20",
     "operations/bundle.py": "41fdf3fb1cc787dd0661f174115fe4040bd3737a5765a73b416286ce93898899",
     "operations/urp_io.py": "f3c56685f3aec9be0ed291f102813c79aa01c62f08a61a04a5b466eb635fa102",
-    "operations/conformance.py": "5e8a4b91bef28abb460f67c4875384cc6ec176b59f8c2adc77ad24ba3b5f23a9",
-    "operations/uri_contract.py": "e83a8cf3ff1cbc97b8357ec02171a941139539f591bbe4b04a289e5307fac104"
+    "operations/conformance.py": "3072e92a44f2e4601ec03117856df813afa42ef05785f7cc92aeb0dea61bbfd5",
+    "operations/uri_contract.py": "e8f19a8d6357d9cafc920882c9641d77a8540aa630e0e6a6f3333d6a26301f11"
   }
 }

@@ -298,12 +298,12 @@ class ConformanceTests(unittest.TestCase):
         self.assertEqual(err.exception.code, "URP-IDENTITY-001")
 
     def test_release_0_3_0_and_urp_012_policy_contract(self):
-        self.assertEqual(VERSION, "0.3.0")
-        self.assertEqual((STANDARD_ROOT / "VERSION").read_text().strip(), "0.3.0")
+        self.assertEqual(VERSION, "0.3.1")
+        self.assertEqual((STANDARD_ROOT / "VERSION").read_text().strip(), "0.3.1")
         policy = json.loads((STANDARD_ROOT / "policy.json").read_text())
         bundle = json.loads((STANDARD_ROOT / "bundle.json").read_text())
-        self.assertEqual(policy["version"], "0.3.0")
-        self.assertEqual(bundle["version"], "0.3.0")
+        self.assertEqual(policy["version"], "0.3.1")
+        self.assertEqual(bundle["version"], "0.3.1")
         by_id = {req["id"]: req for req in policy["requirements"]}
         self.assertIn("URP-012", by_id)
         urp012 = by_id["URP-012"]
