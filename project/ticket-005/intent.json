@@ -1,0 +1,88 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-005",
+  "summary": "Bump wellmanifest/uriprocess version to 0.3.1",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-005/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "CHANGELOG.md",
+    "VERSION",
+    "bundle.json",
+    "dsl-manifest.json",
+    "operations/conformance.py",
+    "operations/uri_contract.py",
+    "policy.json",
+    "tests/test_conformance.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "4116d3c083e2923bd608536de3d929c2ad96e844",
+    "targetBranch": "main",
+    "outcome": "Bump wellmanifest/uriprocess standard metadata, bundle hashes, and tests from 0.3.0 to 0.3.1.",
+    "nonGoals": [
+      "Do not alter URP protocol rules or runtime conformance behavior"
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxAffectedComponents": 2,
+      "maxImplementationFiles": 9,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update VERSION, policy.json, dsl-manifest.json, operations version constants, test assertions, CHANGELOG.md, and regenerate bundle.json checksums.",
+      "components": [
+        {
+          "name": "release-version-sync",
+          "paths": [
+            "VERSION",
+            "policy.json",
+            "dsl-manifest.json",
+            "bundle.json",
+            "CHANGELOG.md",
+            "operations/conformance.py",
+            "operations/uri_contract.py",
+            "tests/test_conformance.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert commit to restore 0.3.0."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 operations/bundle.py --check",
+          "./project/governance-check.sh --base origin/main",
+          "wellman check --root .",
+          "pytest -q"
+        ],
+        "evidence": "Bundle parity, governance gate, wellman check, and pytest suite pass."
+      }
+    ]
+  }
+}

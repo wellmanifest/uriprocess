@@ -1,7 +1,7 @@
 {
   "schema": "wellmanifest.uriprocess/policy/v1",
   "standard": "wellmanifest/uriprocess",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "home": "wellmanifest",
   "shape": "domain_pack",
   "profiles": {

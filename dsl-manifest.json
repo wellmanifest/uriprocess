@@ -3,7 +3,7 @@
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.uriprocess",
   "name": "Wellmanifest URIprocess Packaging & Provenance Standard",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "stable",
   "purpose": "Standard wytwarzania, certyfikacji pochodzenia (provenance) oraz hermetycznego pakowania procesow identyfikowanych przez URI.",
   "domain": "process-packaging-provenance",
