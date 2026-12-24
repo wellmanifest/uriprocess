@@ -1,0 +1,6 @@
+[project]
+name = "wellmanifest-pinned-adapter-fixture"
+version = "0.1.0"
+dependencies = []
+[project.entry-points."urirun.bindings"]
+pinned_adapter = "adapter.core:bindings"

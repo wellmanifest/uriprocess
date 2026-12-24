@@ -1,0 +1,16 @@
+{
+  "schema": "uriprocess.native-package/v1",
+  "kind": "python-connector",
+  "public_uris": [
+    "proc://wellmanifest.test/adapter/pinned/v1"
+  ],
+  "native_manifest": "adapter/connector.json",
+  "native_distribution": "wellmanifest-pinned-adapter-fixture",
+  "native_version": "0.1.0",
+  "entry_points": {
+    "pinned_adapter": "adapter.core:bindings"
+  },
+  "dependencies": [],
+  "source": "provenance.json",
+  "production_binding_verified": false
+}
