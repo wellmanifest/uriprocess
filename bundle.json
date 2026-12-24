@@ -4,11 +4,11 @@
   "version": "0.3.1",
   "files": {
     "VERSION": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
-    "policy.json": "ffbc5b97111194387f392a85700c4c32ea9137317412f283cb56d1ba302d39d3",
-    "schemas/package.schema.json": "18613428f264ca6c09b72605f20e506f93d0d0e5947008f7fdfbf9c8288a1356",
+    "policy.json": "bca8652197b6678f18a9978d4f4a0b9f0c4f9c1ffeb62f3f705e0f1c3ac037bd",
+    "schemas/package.schema.json": "dd1a4fec1caea50d25e5f52b1352ee835259d6b95f1da02e774a55cf5dc486d0",
     "operations/bundle.py": "41fdf3fb1cc787dd0661f174115fe4040bd3737a5765a73b416286ce93898899",
     "operations/urp_io.py": "f3c56685f3aec9be0ed291f102813c79aa01c62f08a61a04a5b466eb635fa102",
-    "operations/conformance.py": "3072e92a44f2e4601ec03117856df813afa42ef05785f7cc92aeb0dea61bbfd5",
+    "operations/conformance.py": "9d6789753820e0fe50d02009e86c035574d8db215e57eaabb3aacce71367c88d",
     "operations/uri_contract.py": "e8f19a8d6357d9cafc920882c9641d77a8540aa630e0e6a6f3333d6a26301f11"
   }
 }

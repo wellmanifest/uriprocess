@@ -325,6 +325,184 @@
         }
       }
     },
+    "packaging-boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "artifacts",
+        "licenses",
+        "provenance",
+        "execution",
+        "grants",
+        "receipts"
+      ],
+      "properties": {
+        "schema": {
+          "const": "uriprocess.packaging-boundary/v1"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "license"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        "licenses": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spdx_expression",
+            "files"
+          ],
+          "properties": {
+            "spdx_expression": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*$"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "revision",
+            "source_document"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "source_document": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "embedded_local_executor",
+            "cloud_orchestration_required",
+            "external_task_owner",
+            "external_tasks_only"
+          ],
+          "properties": {
+            "embedded_local_executor": {
+              "enum": [
+                "hid-onmykey",
+                "none"
+              ]
+            },
+            "cloud_orchestration_required": {
+              "const": false
+            },
+            "external_task_owner": {
+              "const": "wellmanifest/taskand"
+            },
+            "external_tasks_only": {
+              "const": true
+            }
+          }
+        },
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "capability",
+              "verified"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,63}$"
+              },
+              "capability": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "verified": {
+                "const": false
+              }
+            }
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "grant_id",
+              "sha256",
+              "verified"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,63}$"
+              },
+              "grant_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,63}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
     "invocation": {
       "type": "object",
       "additionalProperties": false,
@@ -430,6 +608,9 @@
     },
     {
       "$ref": "#/$defs/provenance"
+    },
+    {
+      "$ref": "#/$defs/packaging-boundary"
     },
     {
       "$ref": "#/$defs/invocation"
