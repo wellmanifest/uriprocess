@@ -5,7 +5,7 @@
   "files": {
     "VERSION": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
     "policy.json": "ffbc5b97111194387f392a85700c4c32ea9137317412f283cb56d1ba302d39d3",
-    "schemas/package.schema.json": "b38c752f1529992d5032d1fe32979d6321159025323f306c514022bbbc210f20",
+    "schemas/package.schema.json": "18613428f264ca6c09b72605f20e506f93d0d0e5947008f7fdfbf9c8288a1356",
     "operations/bundle.py": "41fdf3fb1cc787dd0661f174115fe4040bd3737a5765a73b416286ce93898899",
     "operations/urp_io.py": "f3c56685f3aec9be0ed291f102813c79aa01c62f08a61a04a5b466eb635fa102",
     "operations/conformance.py": "3072e92a44f2e4601ec03117856df813afa42ef05785f7cc92aeb0dea61bbfd5",

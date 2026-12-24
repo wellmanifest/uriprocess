@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wellmanifest.dev/uriprocess/package.schema.v1.json",
+  "$id": "https://wellmanifest.com/uriprocess/package.schema.v1.json",
   "$defs": {
     "poa-node-v1": {
       "type": "object",
