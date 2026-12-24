@@ -1,0 +1,85 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Migrate schema host to wellmanifest.com",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-009/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "schemas/package.schema.json",
+    "bundle.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+    "targetBranch": "main",
+    "outcome": "The package uses canonical wellmanifest.com schema references, and its manifest and bundle digests match the files.",
+    "nonGoals": [
+      "Changing versioned schema constraints or publishing the public schema service."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 12,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update the host of the existing schema identifiers and references as one coordinated migration.",
+      "components": [
+        {
+          "name": "schema-host references",
+          "paths": [
+            "dsl-manifest.json",
+            "schemas/package.schema.json",
+            "bundle.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Canonical HTTPS hostname for existing schema identifiers"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the host-only change through the repository review process."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "git diff --check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Compare the exact scoped candidate against the base; validate edited JSON and run the local governance gate."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "The bundle check and the conformance tests pass."
+      }
+    ]
+  }
+}
