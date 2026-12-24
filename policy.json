@@ -84,21 +84,46 @@
       "description": "Scripts and applications across languages (Python, Rust, Bash, JS/TS) invoke URI processes via uri('<scheme://authority/path[?k=v]>', [jsonl_payload]) or the uri CLI with JSON/JSONL payloads, supporting process generation, modification, and alias-preserving relocation in dockuri.",
       "verification": "conformance",
       "requirement": "Provide a universal polyglot invocation contract (`uri('<full-uri>', payload)` library function and `uri <full-uri> '<jsonl>'` CLI command) backed by `uriprocess.invocation/v1` and `uriprocess.invocation-result/v1` JSONL envelopes and a prioritized resolver (`floor:in_process_registry` -> `standard:dockuri_router` -> `standard:dockuri_cli_jsonl`)."
+    },
+    {
+      "id": "URP-013",
+      "title": "Packaging and execution boundary with embedded local HID executor",
+      "severity": "error",
+      "description": "URIprocess owns reproducible artifact manufacturing, exact artifact SHA-256, licenses and provenance. Execution of external tasks belongs to wellmanifest/taskand, while the embedded local HID executor runs on-device without cloud orchestration. Grants stay unverified permissions and never merge with verified execution receipts.",
+      "verification": "conformance",
+      "requirement": "Declare the packaging/execution boundary via `uriprocess.packaging-boundary/v1`, verify exact artifact digests, licenses and provenance read-only, forbid cloud orchestration for the embedded device, and keep grants separate from verified receipts without granting execution authority."
     }
   ],
+  "packaging_boundary": {
+    "contract_schema": "uriprocess.packaging-boundary/v1",
+    "artifact_digest_algorithm": "sha256",
+    "license_expression_format": "SPDX",
+    "provenance_document": "provenance.json",
+    "execution": {
+      "embedded_local_executor": "hid-onmykey",
+      "cloud_orchestration_required": false,
+      "external_task_owner": "wellmanifest/taskand",
+      "external_tasks_only": true
+    },
+    "grants": "unverified permissions only",
+    "receipts": "verified execution evidence only",
+    "execution_authority": false
+  },
   "errors": {
     "URP-DATA-001": "Malformed, duplicate-key or oversized input document.",
     "URP-SCHEMA-001": "Input violates a supported package or provenance schema.",
     "URP-PATH-001": "Unsafe path, symlink, special file or inventory limit.",
     "URP-INTEGRITY-001": "Package file set, source digest or executable mode differs.",
     "URP-IDENTITY-001": "URI or native package identity differs from its preserved contract.",
-    "URP-TESTS-001": "Required original tests are absent from provenance."
+    "URP-TESTS-001": "Required original tests are absent from provenance.",
+    "URP-BOUNDARY-001": "Packaging/execution boundary, license, permission or grants/receipts separation differs."
   },
   "conformance_scope": [
     "package_structure",
     "declared_source_hashes",
     "declared_git_modes",
-    "native_identity"
+    "native_identity",
+    "packaging_boundary"
   ],
   "excluded_evidence": [
     "upstream_git_authenticity",

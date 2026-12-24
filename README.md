@@ -20,6 +20,24 @@ Standard `wellmanifest/uriprocess` definiuje **fazę wytwórczą (Manufacturing 
 
 ---
 
+## 📦 Granica pakowania i wykonania (URP-013)
+
+Kontrakt `uriprocess.packaging-boundary/v1` (`schemas/package.schema.json`) rozdziela
+wytwarzanie od wykonania:
+
+- **Wytwarzanie (ten standard)**: dokładny SHA-256 artefaktu, licencje SPDX, pliki
+  licencji i proweniencja (`provenance.json`) są walidowane tylko do odczytu.
+- **Wykonanie zewnętrzne**: zadania poza urządzeniem należą wyłącznie do
+  `wellmanifest/taskand`; `execution.external_tasks_only` musi pozostać `true`.
+- **Wbudowany wykonawca lokalny**: HID (`hid-onmykey`) działa na urządzeniu i nie
+  wymaga orkiestracji w chmurze (`cloud_orchestration_required` musi być `false`).
+- **Uprawnienia i kwity**: `grants` to wyłącznie niezweryfikowane deklaracje uprawnień
+  (`verified: false`), a `receipts` to zweryfikowane dowody wykonania powiązane z
+  istniejącym `grant_id`. Kontrola nigdy nie scala jednych z drugimi i nie nadaje
+  `execution_authority`.
+
+---
+
 Profile: POA/Node oraz natywny konektor Pythona. Kontrola jest tylko do odczytu;
 nie wykonuje procesów, testów pakietu ani operacji Guard.
 

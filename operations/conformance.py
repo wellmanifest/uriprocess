@@ -245,6 +245,48 @@ def check_package(root: str | Path) -> dict[str, Any]:
     }
 
 
+def validate_packaging_boundary(
+    value: dict[str, Any], *, root: str | Path | None = None
+) -> dict[str, Any]:
+    """Validate the manufacturing/execution boundary read-only without execution authority."""
+    _, schema = _standard_policy_and_schema()
+    validate_schema(schema, "packaging-boundary", value)
+    spdx = {t for t in re.split(r"[ ()]+", value["licenses"]["spdx_expression"]) if t and t not in ("AND", "OR", "WITH")}
+    if root is not None:
+        abs_root = reject_symlink_ancestors(root)
+        for artifact in value["artifacts"]:
+            relative(artifact["path"])
+            data, _ = read_file(abs_root, artifact["path"])
+            require(hashlib.sha256(data).hexdigest() == artifact["sha256"] and artifact["license"] in spdx, "URP-BOUNDARY-001")
+        for name in value["licenses"]["files"]:
+            relative(name)
+            read_file(abs_root, name)
+        prov = value["provenance"]
+        source = document(abs_root, prov["source_document"])
+        require(isinstance(source, dict) and source.get("schema") == "uriprocess.provenance/v1" and source.get("revision") == prov["revision"] and source.get("repository") == prov["repository"], "URP-BOUNDARY-001")
+    grants = [g["id"] for g in value["grants"]]
+    require(len(grants) == len(set(grants)) and all(g["verified"] is False for g in value["grants"]), "URP-BOUNDARY-001")
+    receipts = [r["id"] for r in value["receipts"]]
+    require(len(receipts) == len(set(receipts)) and all(r["grant_id"] in grants for r in value["receipts"]), "URP-BOUNDARY-001")
+    execution = value["execution"]
+    require(execution["cloud_orchestration_required"] is False and execution["external_tasks_only"] is True, "URP-BOUNDARY-001")
+    return {
+        "schema": "wellmanifest.uriprocess/packaging-boundary-check/v1",
+        "status": "passed",
+        "embedded_local_executor": execution["embedded_local_executor"],
+        "cloud_orchestration_required": False,
+        "grants_verified": False,
+        "receipts_verified": bool(value["receipts"]) and all(r["verified"] for r in value["receipts"]),
+        "execution_authority": False,
+    }
+
+
+def check_packaging(root: str | Path) -> dict[str, Any]:
+    """Load and validate a package `packaging.json` boundary projection read-only."""
+    abs_root = reject_symlink_ancestors(root)
+    return validate_packaging_boundary(document(abs_root, "packaging.json"), root=abs_root)
+
+
 def register_uri_process(address: str, handler: Any) -> None:
     validate_uri(address)
     _PROCESS_REGISTRY[address] = handler
