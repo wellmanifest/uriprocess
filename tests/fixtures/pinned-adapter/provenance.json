@@ -1,0 +1,31 @@
+{
+  "schema": "uriprocess.provenance/v1",
+  "repository": "https://example.test/wellmanifest/pinned-adapter",
+  "revision": "1234567890abcdef1234567890abcdef12345678",
+  "files": [
+    {
+      "source": "original/pyproject.toml",
+      "destination": "pyproject.toml",
+      "sha256": "32e3ee7a5762adf279f09021f50c1ff205b1a4d7a760d36103e6b741827e6c8e",
+      "mode": 420
+    },
+    {
+      "source": "original/adapter/core.py",
+      "destination": "adapter/core.py",
+      "sha256": "79f95917eb12028bb15614b643c166406aad37a7cfc07db8b2bb46ac41bfc4cb",
+      "mode": 420
+    },
+    {
+      "source": "original/adapter/connector.json",
+      "destination": "adapter/connector.json",
+      "sha256": "f446a23f2444e3ad878a123c39653d8ddb07c0c7ce5b4884963b368e7fe2ba62",
+      "mode": 420
+    },
+    {
+      "source": "original/tests/test_core.py",
+      "destination": "tests/test_core.py",
+      "sha256": "e0b4f2031d06a0f50551a937f7983e72244d9d4727fc3d938ae62bfab72650df",
+      "mode": 420
+    }
+  ]
+}

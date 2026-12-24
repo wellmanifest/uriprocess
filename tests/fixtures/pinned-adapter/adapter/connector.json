@@ -1,0 +1,5 @@
+{
+  "routes": [
+    "proc://wellmanifest.test/adapter/pinned/v1"
+  ]
+}
