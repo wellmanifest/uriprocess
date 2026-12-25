@@ -1,0 +1,87 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-012",
+  "summary": "Refresh stale artifact digests in dsl-manifest.json",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-012/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "aa996357c01876f7c0be95018a0289c3c29efada",
+    "targetBranch": "main",
+    "outcome": "Refresh the three stale SHA-256 digests in dsl-manifest.json (policy.json, schemas/package.schema.json, README.md) to match disk after ticket-011.",
+    "nonGoals": [
+      "Do not modify policy.json, schemas/package.schema.json, README.md, or bundle.json.",
+      "Do not change DSL schema host or standard semantics."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update only the three stale artifact digest fields in dsl-manifest.json from the exact SHA-256 of the files merged by ticket-011.",
+      "components": [
+        {
+          "name": "dsl-manifest",
+          "paths": [
+            "dsl-manifest.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit to restore the previous dsl-manifest.json digests."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 ../dsl/src/dsl_check.py validate dsl-manifest.json --root ."
+        ],
+        "evidence": "DSL-PASS: passed (0 errors)."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B operations/bundle.py --check",
+          "make test"
+        ],
+        "evidence": "Standard bundle verified; 37 tests OK."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh --no-cache"
+        ],
+        "evidence": "GOV-PASS: passed (0 errors, 0 warnings)."
+      }
+    ]
+  }
+}

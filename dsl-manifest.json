@@ -42,17 +42,17 @@
     {
       "path": "policy.json",
       "role": "normative-source",
-      "digest": "sha256:ffbc5b97111194387f392a85700c4c32ea9137317412f283cb56d1ba302d39d3"
+      "digest": "sha256:bca8652197b6678f18a9978d4f4a0b9f0c4f9c1ffeb62f3f705e0f1c3ac037bd"
     },
     {
       "path": "schemas/package.schema.json",
       "role": "schema",
-      "digest": "sha256:18613428f264ca6c09b72605f20e506f93d0d0e5947008f7fdfbf9c8288a1356"
+      "digest": "sha256:dd1a4fec1caea50d25e5f52b1352ee835259d6b95f1da02e774a55cf5dc486d0"
     },
     {
       "path": "README.md",
       "role": "documentation",
-      "digest": "sha256:9f0d56677f2c1121ea9f4e100d7c6697ca8b5cc28c521d6d349cab7ad40359b9"
+      "digest": "sha256:f31b80551f7072a1bbce8a45ac17979c1ea8e98886b19b46326a2c3911e4e639"
     }
   ],
   "namespaces": [
