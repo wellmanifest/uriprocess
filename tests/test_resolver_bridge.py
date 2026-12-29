@@ -353,6 +353,94 @@ class ResolverBridgeTests(unittest.TestCase):
         )
         self.assertEqual(aliased["status"], "PASS")
 
+    def test_pinned_r655_report_attestation_and_contract_config_consumer_parity(self) -> None:
+        def _m(app: str, repo: str, ops: list[tuple[str, str, str, str]]) -> dict:
+            return {
+                "schema": "wellmanifest.dockuri/manifest/v1",
+                "app": app,
+                "repository": f"https://github.com/{repo}",
+                "authority": "catalog_only_no_execution_grant",
+                "grants_execution_authority": False,
+                "operations": [
+                    {
+                        "id": oid,
+                        "uri": uri,
+                        "effects": [eff],
+                        "runtimeRef": ref,
+                        "inputSchema": {"type": "object", "additionalProperties": False},
+                        "outputSchema": {"type": "object"},
+                    }
+                    for oid, uri, eff, ref in ops
+                ],
+            }
+
+        rep_uri = "proc://wellmanifest-report/validate-report-return-package/v1"
+        va_uri = "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+        rep_va = [
+            _m("wellmanifest-report", "wellmanifest/report", [
+                ("validate_report_return_package", rep_uri, "read", "operations/return_package_validator.py:validate_return_package"),
+            ]),
+            _m("wellmanifest-validation-attestation", "wellmanifest/validation-attestation", [
+                ("validate_attestation_return_package", va_uri, "pure", "src/return_package_validator.py:validate_return_package"),
+            ]),
+        ]
+        bare = compare_three_urn_resolvers(
+            rep_va,
+            required_logical_names=("validate_report_return_package", "validate_attestation_return_package"),
+        )
+        self.assertEqual((bare["status"], bare["registry_valid_count"], bare["divergences"], bare["authority"], bare["production_gate"]), ("PASS", 2, [], False, "HOLD"))
+        q_rv = compare_three_urn_resolvers(
+            rep_va,
+            required_logical_names=("wellmanifest-report:validate_report_return_package", "wellmanifest-validation-attestation:validate_attestation_return_package"),
+            use_qualified_logical_names=True,
+        )
+        self.assertEqual((q_rv["status"], q_rv["registry_valid_count"], q_rv["divergences"], q_rv["authority"], q_rv["production_gate"]), ("PASS", 2, [], False, "HOLD"))
+        obsolete = compare_three_urn_resolvers(rep_va, required_logical_names=("validate_return_package",))
+        self.assertEqual((obsolete["status"], obsolete["gaps"][0]["gap_code"]), ("UNKNOWN", "GAP-REG-UNRESOLVED"))
+
+        cc = [
+            _m("wellmanifest-poa", "wellmanifest/poa", [
+                ("run_all", "proc://wellmanifest-poa/conformance/run-all/v1", "read", "standard/conformance.py:run_all"),
+                ("resolve_urlni_binding", "proc://wellmanifest-poa/urlni/resolve-binding/v1", "pure", "standard/urlni_binding.py:resolve_urlni_binding"),
+            ]),
+            _m("wellmanifest-saas-lifecycle", "wellmanifest/saas-lifecycle", [
+                ("run_all", "proc://wellmanifest-saas-lifecycle/conformance/run-all/v1", "read", "standard/conformance.py:run_all"),
+                ("project_usage_ledger", "proc://wellmanifest-saas-lifecycle/usage/project-ledger/v1", "pure", "standard/saas_usage.py:project_usage_ledger"),
+            ]),
+            _m("wellmanifest-legal-lifecycle", "wellmanifest/legal-lifecycle", [
+                ("run_all", "proc://wellmanifest-legal-lifecycle/conformance/run-all/v1", "read", "standard/conformance.py:run_all"),
+            ]),
+            _m("wellmanifest-taskand", "wellmanifest/taskand", [
+                ("evaluate_delivery", "proc://wellmanifest-taskand/delivery/evaluate/v1", "pure", "operations/delivery.py:evaluate"),
+                ("adapt_staging_plan", "proc://wellmanifest-taskand/staging/adapt-plan/v1", "pure", "operations/plan_adapter.py:adapt_staging_plan"),
+            ]),
+        ]
+        req_q = (
+            "wellmanifest-poa:run_all",
+            "wellmanifest-saas-lifecycle:run_all",
+            "wellmanifest-legal-lifecycle:run_all",
+            "wellmanifest-taskand:evaluate_delivery",
+        )
+        cc_q = compare_three_urn_resolvers(cc, required_logical_names=req_q, use_qualified_logical_names=True)
+        self.assertEqual((cc_q["status"], cc_q["registry_valid_count"], cc_q["registry_invalid_count"], cc_q["divergences"]), ("PASS", 7, 0, []))
+        self.assertEqual((cc_q["authority"], cc_q["production_gate"]), (False, "HOLD"))
+        conflict = compare_three_urn_resolvers(cc, required_logical_names=("run_all",))
+        self.assertEqual((conflict["status"], conflict["gaps"][0]["gap_code"]), ("UNKNOWN", "GAP-REG-CONFLICT"))
+
+        sibling_src = ROOT.parents[1] / "registry" / "src"
+        if sibling_src.is_dir():
+            if str(sibling_src) not in sys.path:
+                sys.path.insert(0, str(sibling_src))
+            try:
+                from wellmanifest_registry.cross_repo import validate_three_urn_binding
+
+                cross = compare_three_urn_resolvers(
+                    cc, required_logical_names=req_q, use_qualified_logical_names=True, registry_validator=validate_three_urn_binding
+                )
+                self.assertEqual((cross["status"], cross["registry_valid_count"], cross["parity_digest"]), ("PASS", 7, cc_q["parity_digest"]))
+            except ImportError:
+                pass
+
 
 if __name__ == "__main__":
     unittest.main()
