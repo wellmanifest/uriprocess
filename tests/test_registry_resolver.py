@@ -238,5 +238,87 @@ class RegistryResolverTests(unittest.TestCase):
             self.assertTrue(declared.issubset(params))
 
 
+    def test_colliding_logical_name_fails_closed_supports_qualified_and_alias(self) -> None:
+        report_uri = "proc://wellmanifest-report/validate-return-package/v1"
+        va_uri = "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+        manifests = [
+            _manifest(
+                "wellmanifest-report",
+                "https://github.com/wellmanifest/report",
+                [
+                    _op(
+                        "wellmanifest-report",
+                        "validate_return_package",
+                        "validate-return-package",
+                        "operations/return_package_validator.py:validate_return_package",
+                    )
+                ],
+            ),
+            _manifest(
+                "wellmanifest-validation-attestation",
+                "https://github.com/wellmanifest/validation-attestation",
+                [
+                    _op(
+                        "wellmanifest-validation-attestation",
+                        "validate_return_package",
+                        "validate-return-package",
+                        "src/return_package_validator.py:validate_return_package",
+                    )
+                ],
+            ),
+        ]
+
+        # Bare colliding name must NOT resolve silently via first-wins.
+        bare = resolve_registry_manifests(
+            manifests,
+            required_logical_names=("validate_return_package",),
+        )
+        self.assertEqual(bare["status"], "UNKNOWN")
+        self.assertNotIn("validate_return_package", bare["by_logical_name"])
+        self.assertEqual(
+            bare["logical_name_collisions"],
+            {"validate_return_package": [report_uri, va_uri]},
+        )
+        self.assertEqual(bare["gaps"][0]["gap_code"], "GAP-REG-CONFLICT")
+        self.assertEqual(bare["gaps"][0]["colliding_uris"], [report_uri, va_uri])
+        self._assert_hold(bare)
+
+        # Qualified app:op_id names resolve both distinct URIs unambiguously.
+        qualified = resolve_registry_manifests(
+            manifests,
+            required_logical_names=(
+                "wellmanifest-report:validate_return_package",
+                "wellmanifest-validation-attestation:validate_return_package",
+            ),
+        )
+        self.assertEqual(qualified["status"], "PASS")
+        self.assertEqual(
+            qualified["by_qualified_name"]["wellmanifest-report:validate_return_package"]["uri"],
+            report_uri,
+        )
+        self.assertEqual(
+            qualified["by_qualified_name"]["wellmanifest-validation-attestation:validate_return_package"]["uri"],
+            va_uri,
+        )
+
+        # Explicit valid alias resolves bare name deterministically.
+        aliased = resolve_registry_manifests(
+            manifests,
+            required_logical_names=("validate_return_package",),
+            logical_name_aliases={"validate_return_package": report_uri},
+        )
+        self.assertEqual(aliased["status"], "PASS")
+        self.assertEqual(aliased["by_logical_name"]["validate_return_package"]["uri"], report_uri)
+        self.assertEqual(aliased["resolved_aliases"], {"validate_return_package": report_uri})
+
+        # Invalid alias target fails closed.
+        bad_alias = resolve_registry_manifests(
+            manifests,
+            logical_name_aliases={"validate_return_package": "proc://unknown/op/v1"},
+        )
+        self.assertEqual(bad_alias["status"], "FAIL")
+        self.assertIn("invalid_logical_name_alias", bad_alias["findings"])
+
+
 if __name__ == "__main__":
     unittest.main()
