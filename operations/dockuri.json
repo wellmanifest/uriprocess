@@ -535,6 +535,53 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "render_uri_invocation_markdown",
+      "name": "render_uri_invocation_markdown",
+      "uri": "proc://wellmanifest-uriprocess/render-uri-invocation-markdown/v1",
+      "desc": "Render a validated uriprocess.invocation/v1 envelope as deterministic read-only Markdown after schema and hygiene checks.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/uri_contract_markdown.py:render_uri_invocation_markdown",
+      "tags": ["uriprocess", "uri-contract", "markdown", "atlas-r668"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invocation"],
+        "properties": {
+          "invocation": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "uri",
+          "payload_mode",
+          "record_count",
+          "markdown_digest",
+          "markdown",
+          "execution_allowed",
+          "auto_import",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/uri-invocation-markdown/v1"},
+          "valid": {"const": true},
+          "uri": {"type": "string"},
+          "payload_mode": {"type": "string"},
+          "record_count": {"type": "integer", "minimum": 0},
+          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown": {"type": "string"},
+          "execution_allowed": {"const": false},
+          "auto_import": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
