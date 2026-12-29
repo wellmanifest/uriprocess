@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-031",
+  "summary": "publish P0 UR-01 independent acceptance review dossier",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-031/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/ur-01-independent-acceptance-dossier.md",
+    "docs/analysis/ur-01-independent-acceptance-dossier.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "be5dd8cc7a70d9e0081dd7e9913f53724133f048",
+    "targetBranch": "main",
+    "outcome": "Publish a read-only P0 UR-01 (PLF-005 / PR-12.json) independent acceptance review dossier binding exact component revisions, three SHA-256 hash types, live read-only verdicts, missing authority prerequisites, and KPI snapshot without mutating live .planfile stores or duplicating Planfile #687.",
+    "nonGoals": [
+      "Do not re-implement semcod/planfile#687.",
+      "Do not mutate live .planfile stores or fabricate reviewer decisions.",
+      "Do not grant execution, review, merge, or acceptance authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Publish a wellmanifest.docs/document/v1 analysis report and machine-readable JSON dossier in docs/analysis/ linked from docs/README.md.",
+      "components": [
+        {
+          "name": "ur-01-independent-acceptance-dossier",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/ur-01-independent-acceptance-dossier.md",
+            "docs/analysis/ur-01-independent-acceptance-dossier.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m json.tool docs/analysis/ur-01-independent-acceptance-dossier.report.json > /dev/null"
+        ],
+        "evidence": "Zero host paths or secrets in dossier artifacts."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_*.py' -q"
+        ],
+        "evidence": "75/75 unit tests pass."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 errors in wellman check and GOV-PASS from governance-check.sh."
+      }
+    ]
+  }
+}

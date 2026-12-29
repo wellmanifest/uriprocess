@@ -1,0 +1,132 @@
+{
+  "schema": "wellmanifest.uriprocess/ur-01-independent-acceptance-dossier/v1alpha1",
+  "as_of": "2026-12-29T20:32:30Z",
+  "task_ref": "wellmanifest/uriprocess/ur-01",
+  "ticket_id": "PLF-005",
+  "repository": "wellmanifest/uriprocess",
+  "pr_number": 12,
+  "pr_url": "https://github.com/wellmanifest/uriprocess/pull/12",
+  "head_sha": "b3473a082b2f4d1e8e5d8a4eafa729542b84aeba",
+  "merge_commit": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+  "review_id": "PRR_kwDOUT8tUc8AAAABgw5vkA",
+  "decision_id": "D-010-5124",
+  "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+  "criterion_version": 1,
+  "component_revisions": {
+    "wellmanifest/uriprocess": "be5dd8cc7a70d9e0081dd7e9913f53724133f048",
+    "semcod/planfile": "000cf3b8cffc2d172afb960b4934eea86535b7f3",
+    "wellmanifest/validation-attestation": "f78043835e63bfb6c3633699285bb7d20672ed12",
+    "wellmanifest/report": "05d0dd75b1890e571971b5e6c812b66644a072c1",
+    "wellmanifest/urg": "83f8e122940daecda86be53258192c949a4bb01e",
+    "uritime/urireactor": "bc3d89ebd52fdc0a616c65d9e9fa51c8bcfe4396",
+    "semcod/apifit": "884a3ca4a790cc66777ad17be1cfaff5f18167df"
+  },
+  "hashes": {
+    "criterion_sha256": "bf37a4b65351e835031f294f51e210f3105dcb0980df87432e617b154cf66dca",
+    "evidence_file_sha256": "b4d96b2692902c5fb80c632c7b081ef804be762f773fdf84b5251ebb2753b5ca",
+    "fixture_blobs_at_merge": {
+      "tests/fixtures/pinned-adapter/provenance.json": {
+        "expected_sha256": "03d6812ddd06e14174cdf1ca85bafbca212fe69d7e8581d166d2242d0cbcf99b",
+        "observed_at_merge_sha256": "03d6812ddd06e14174cdf1ca85bafbca212fe69d7e8581d166d2242d0cbcf99b",
+        "match": true
+      },
+      "tests/fixtures/pinned-adapter/uriprocess.json": {
+        "expected_sha256": "7b3b38cd032ab753c1d106e59e2c53b45336d78f06fe7899fe64808c28126390",
+        "observed_at_merge_sha256": "7b3b38cd032ab753c1d106e59e2c53b45336d78f06fe7899fe64808c28126390",
+        "match": true
+      }
+    },
+    "canonical_evidence_sha256": "3dd6929a30f088641934bc7fbf3f0110395d45b992e258c287865d52c8fdedcc"
+  },
+  "live_verdicts": {
+    "urg_audit": {
+      "schema": "wellmanifest.urg/criterion-evidence-file-audit/v1alpha1",
+      "status": "PASS",
+      "report_digest": "sha256:eeca5b0b37180405368345be383af7966c8d119261fe67c122c96e1b7849d4c4"
+    },
+    "validation_attestation_31": {
+      "errors": [],
+      "passed": true
+    },
+    "planfile_687": {
+      "ticket_status": "TicketStatus.done",
+      "mapping_status": "HOLD",
+      "mapping_valid": false,
+      "mapping_digest": "sha256:4d1af7de34860b980d0c10a04d47df10f41c2399320e500d9ae6fa62f7abca88",
+      "findings": [
+        "invalid_validation_attestation",
+        "stale_or_invalid_validity_window",
+        "invalid_anti_replay",
+        "code_review_not_criterion_acceptance"
+      ],
+      "writes_live_store": false,
+      "ticket_evidence_journal_exists": false,
+      "persisted_criterion_acceptances": 0
+    },
+    "reactor_advisory": {
+      "schema": "uritime.urireactor/nxdo-advisory-proposal-readback/v1",
+      "status": "QUALIFIED",
+      "valid": true,
+      "counts": {
+        "proposed": 0,
+        "skipped_protected": 1,
+        "rejected": 0
+      },
+      "findings": [],
+      "writes_live_store": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    },
+    "report_45_reference_self_check": {
+      "schema": "wellmanifest.report/acceptance-conformance-markdown/v1",
+      "status": "PASS",
+      "valid": true,
+      "finding_count": 0,
+      "ur_01_signed_acceptance_manifest_present": false
+    },
+    "apifit_pre_merge_compatibility_probe": {
+      "match": {
+        "decision": "mapped",
+        "unjustified_material_count": 0,
+        "auto_apply_allowed": false,
+        "difference_kinds": []
+      },
+      "enum_drift": {
+        "decision": "no_fit",
+        "unjustified_material_count": 1,
+        "auto_apply_allowed": false,
+        "difference_kinds": [
+          "field_mismatch"
+        ]
+      },
+      "unknown_type": {
+        "decision": "no_fit",
+        "unjustified_material_count": 2,
+        "auto_apply_allowed": false,
+        "difference_kinds": [
+          "field_unknown_type",
+          "field_mismatch"
+        ]
+      }
+    }
+  },
+  "missing_authority_prerequisites": [
+    "independent_reviewer_criterion_acceptance_decision",
+    "criterion_acceptance_attestation_with_valid_validity_window_and_nonce",
+    "explicit_owner_authorization_for_native_store_persistence",
+    "authorized_planfile_append_ticket_evidence_write_and_second_native_readback"
+  ],
+  "kpi_snapshot": {
+    "formal_acceptances": 0,
+    "native_merge_to_accepted_n": 0,
+    "native_merge_to_accepted_seconds": null,
+    "duplicate_recommendations": 0,
+    "pre_merge_mismatches_caught_in_probe": 2,
+    "unknown_or_hold_rate_when_authority_absent": 1.0
+  },
+  "authority": false,
+  "auto_import": false,
+  "execution_allowed": false,
+  "acceptance_granted": false,
+  "production_gate": "HOLD"
+}
