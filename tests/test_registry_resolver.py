@@ -220,7 +220,7 @@ class RegistryResolverTests(unittest.TestCase):
             ),
         )
         self.assertEqual(res["status"], "PASS")
-        self.assertEqual(res["operation_count"], 13)
+        self.assertEqual(res["operation_count"], 14)
         self._assert_hold(res)
 
         raw = json.loads(manifest_path.read_text(encoding="utf-8"))
