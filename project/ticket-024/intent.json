@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Add invocation qualification Markdown renderer and 11th DockURI op",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/resolver_parity_markdown.py",
+    "operations/dockuri.json",
+    "tests/test_resolver_bridge.py",
+    "tests/test_registry_resolver.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "cfd4a33f6c5bf25cb7e9153abc8bd4e084f2d8b8",
+    "targetBranch": "main",
+    "outcome": "Add render_synthetic_invocation_qualification_markdown() to standalone operations/resolver_parity_markdown.py, register proc://wellmanifest-uriprocess/render-synthetic-invocation-qualification-markdown/v1 as the 11th pure op in operations/dockuri.json, and update tests keeping every module strictly under 500 lines.",
+    "nonGoals": [
+      "Modifying operations/resolver_bridge.py, bundle.json, or schemas."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Stdlib-only pure Markdown renderer appended to operations/resolver_parity_markdown.py with closed 10-key outputSchema.",
+      "components": [
+        {
+          "name": "invocation-qualification-markdown",
+          "paths": [
+            "operations/resolver_parity_markdown.py",
+            "operations/dockuri.json",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Register proc://wellmanifest-uriprocess/render-synthetic-invocation-qualification-markdown/v1."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-024/README.md"
+      }
+    ]
+  }
+}
