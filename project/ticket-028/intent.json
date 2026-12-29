@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-028",
+  "summary": "process-binding-markdown",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-028/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/urn_binding_markdown.py",
+    "tests/test_registry_resolver.py",
+    "tests/test_resolver_bridge.py",
+    "tests/test_urn_binding_markdown.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "780554505089471945e4216de6eb8a2c78cb4fd1",
+    "targetBranch": "main",
+    "outcome": "Add deterministic read-only render_process_binding_markdown to operations/urn_binding_markdown.py (242 lines < 500) with canonical binding_digest, HOLD, and hygiene validation, register 15th DockURI op, and keep every .py file strictly below 500 lines.",
+    "nonGoals": [
+      "No modification to closed uriprocess.invocation/v1 schema",
+      "No execution or acceptance authority granted"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend standalone operations/urn_binding_markdown.py and tests/test_urn_binding_markdown.py keeping test_resolver_bridge.py at 477 lines (< 500).",
+      "components": [
+        {
+          "name": "uriprocess-urn-binding-markdown",
+          "paths": [
+            "operations/urn_binding_markdown.py",
+            "operations/dockuri.json",
+            "tests/test_urn_binding_markdown.py",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add render_process_binding_markdown() and register 15th DockURI op."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-028/README.md"
+      }
+    ]
+  }
+}
