@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-020",
+  "summary": "Add pinned r6.55 consumer parity tests for Report #20, Attestation #24, and Contract-Configuration manifests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-020/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "tests/test_resolver_bridge.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "83625b87d8a633b302d3fae6daf8400613393e20",
+    "targetBranch": "main",
+    "outcome": "Add pinned Atlas r6.55 consumer-parity tests for Report #20, Validation Attestation #24, and Contract-Configuration manifests (poa, saas-lifecycle, legal-lifecycle, taskand) including fail-closed obsolete-name and bare-collision checks.",
+    "nonGoals": [
+      "No runtime modifications, no changes to bundle.json or schemas, and no new resolver."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend tests/test_resolver_bridge.py within the existing 500-line test budget to cross-check compare_three_urn_resolvers against wellmanifest_registry.cross_repo.validate_three_urn_binding.",
+      "components": [
+        {
+          "name": "resolver-bridge-tests",
+          "paths": [
+            "tests/test_resolver_bridge.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "tests/test_resolver_bridge.py"
+      }
+    ]
+  }
+}
