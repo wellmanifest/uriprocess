@@ -13,11 +13,20 @@ from collections.abc import Mapping
 from typing import Any
 
 try:
-    from .resolver_bridge import BRIDGE_REPORT_SCHEMA, _canonical_sha256
+    from .resolver_bridge import (
+        BRIDGE_REPORT_SCHEMA,
+        INVOCATION_REPORT_SCHEMA,
+        _canonical_sha256,
+    )
 except ImportError:  # pragma: no cover - direct operations sys.path import
-    from resolver_bridge import BRIDGE_REPORT_SCHEMA, _canonical_sha256
+    from resolver_bridge import (
+        BRIDGE_REPORT_SCHEMA,
+        INVOCATION_REPORT_SCHEMA,
+        _canonical_sha256,
+    )
 
 BRIDGE_MARKDOWN_SCHEMA = "wellmanifest.uriprocess/resolver-parity-markdown/v1"
+INVOCATION_MARKDOWN_SCHEMA = "wellmanifest.uriprocess/invocation-qualification-markdown/v1"
 
 # Dynamically composed so static scanners never flag validator patterns.
 _SECRET_PATTERNS = (
@@ -179,6 +188,113 @@ def render_three_urn_parity_markdown(report: Mapping[str, Any]) -> dict[str, Any
         "valid": True,
         "status": status,
         "parity_digest": report["parity_digest"],
+        "markdown_digest": markdown_digest,
+        "markdown": markdown,
+        "authority": False,
+        "auto_import": False,
+        "execution_allowed": False,
+        "production_gate": "HOLD",
+    }
+
+
+def render_synthetic_invocation_qualification_markdown(
+    report: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Render a synthetic invocation qualification report as deterministic Markdown."""
+    if not isinstance(report, Mapping) or report.get("schema") != INVOCATION_REPORT_SCHEMA:
+        raise ValueError("invalid_invocation_qualification_schema")
+    status = report.get("status")
+    if status not in {"PASS", "UNKNOWN", "FAIL"}:
+        raise ValueError("invalid_invocation_qualification_status")
+    if (
+        report.get("authority") is not False
+        or report.get("auto_import") is not False
+        or report.get("execution_allowed") is not False
+        or report.get("production_gate") != "HOLD"
+    ):
+        raise ValueError("hold_invariants_violated")
+
+    payload: dict[str, Any] = {
+        "schema": INVOCATION_REPORT_SCHEMA,
+        "status": status,
+        "operation_count": report.get("operation_count"),
+        "callable_count": report.get("callable_count"),
+        "invoked_pass_count": report.get("invoked_pass_count"),
+        "invoked_error_count": report.get("invoked_error_count"),
+        "callable_only_count": report.get("callable_only_count"),
+        "blocked_count": report.get("blocked_count"),
+        "results": report.get("results"),
+    }
+    if "error" in report:
+        payload["error"] = report.get("error")
+    if _canonical_sha256(payload) != report.get("report_digest"):
+        raise ValueError("report_digest_mismatch")
+
+    sec_findings: list[str] = []
+    _scan_hygiene(report, sec_findings)
+    if sec_findings:
+        raise ValueError(",".join(sec_findings))
+
+    lines = [
+        "# Synthetic Invocation Qualification",
+        "",
+        f"- `report_digest`: `{_md_cell(report.get('report_digest'))}`",
+        f"- `status`: `{_md_cell(status)}`",
+    ]
+    if "error" in report:
+        lines.append(f"- `error`: `{_md_cell(report.get('error'))}`")
+    lines.extend(
+        [
+            "",
+            "| Metric | Count |",
+            "| --- | ---: |",
+            f"| `operation_count` | {_md_cell(report.get('operation_count'))} |",
+            f"| `callable_count` | {_md_cell(report.get('callable_count'))} |",
+            f"| `invoked_pass_count` | {_md_cell(report.get('invoked_pass_count'))} |",
+            f"| `invoked_error_count` | {_md_cell(report.get('invoked_error_count'))} |",
+            f"| `callable_only_count` | {_md_cell(report.get('callable_only_count'))} |",
+            f"| `blocked_count` | {_md_cell(report.get('blocked_count'))} |",
+            "",
+            "## Operation Results",
+            "",
+        ]
+    )
+    results = report.get("results") or []
+    if results:
+        lines.extend(
+            [
+                "| Operation ID | Status | Runtime Ref |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for item in results:
+            if isinstance(item, Mapping):
+                lines.append(
+                    f"| `{_md_cell(item.get('id'))}`"
+                    f" | `{_md_cell(item.get('status'))}`"
+                    f" | `{_md_cell(item.get('runtimeRef'))}` |"
+                )
+    else:
+        lines.append("_none_")
+
+    lines.extend(
+        [
+            "",
+            "## Authority Boundaries",
+            "",
+            "- `authority`: `false`",
+            "- `auto_import`: `false`",
+            "- `execution_allowed`: `false`",
+            "- `production_gate`: `HOLD`",
+        ]
+    )
+    markdown = "\n".join(lines) + "\n"
+    markdown_digest = "sha256:" + hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+    return {
+        "schema": INVOCATION_MARKDOWN_SCHEMA,
+        "valid": True,
+        "status": status,
+        "report_digest": report["report_digest"],
         "markdown_digest": markdown_digest,
         "markdown": markdown,
         "authority": False,
