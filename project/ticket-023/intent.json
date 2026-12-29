@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-023",
+  "summary": "Add standalone 3-URN resolver parity Markdown renderer and 10th DockURI op",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-023/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/resolver_parity_markdown.py",
+    "operations/dockuri.json",
+    "tests/test_resolver_bridge.py",
+    "tests/test_registry_resolver.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "5888fcfbf5ea5acc40b2172fbe80d1371889b6ac",
+    "targetBranch": "main",
+    "outcome": "Add standalone operations/resolver_parity_markdown.py with render_three_urn_parity_markdown() (leaving operations/resolver_bridge.py untouched under the 500-line budget), register proc://wellmanifest-uriprocess/render-three-urn-parity-markdown/v1 as the 10th pure op in operations/dockuri.json, and update resolver bridge and registry resolver tests for 10 ops.",
+    "nonGoals": [
+      "Modifying operations/resolver_bridge.py, bundle.json, or schemas."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Standalone stdlib-only pure Markdown renderer keeping every module under operations/ strictly below 500 lines.",
+      "components": [
+        {
+          "name": "resolver-parity-markdown",
+          "paths": [
+            "operations/resolver_parity_markdown.py",
+            "operations/dockuri.json",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Register proc://wellmanifest-uriprocess/render-three-urn-parity-markdown/v1."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-023/README.md"
+      }
+    ]
+  }
+}
