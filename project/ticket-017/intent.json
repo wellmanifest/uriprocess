@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-017",
+  "summary": "Add read-only cross-repo DockURI registry resolver and catalog manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-017/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/registry_resolver.py",
+    "operations/dockuri.json",
+    "tests/test_registry_resolver.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "253ef3d6dac108bfde6d2901985959afa8a0d3f7",
+    "targetBranch": "main",
+    "outcome": "Close Atlas r6.49 GAP-REG-RESOLVE-001 with a read-only cross-repo DockURI registry resolver producing deterministic 3-URN entries and GAP-REG-UNRESOLVED reports, plus operations/dockuri.json declaring 6 pure/read-only operations.",
+    "nonGoals": [
+      "Modifying bundle.json, dsl-manifest.json, policy.json, schemas/*, or existing operations/*.py.",
+      "Executing cataloged operations or granting execution, auto-import, acceptance, or production authority."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 35,
+    "budgets": {
+      "maxAffectedComponents": 2,
+      "maxImplementationFiles": 3,
+      "maxPublicInterfaceChanges": 2,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "components": [
+        {
+          "name": "dockuri-registry-resolver",
+          "paths": [
+            "operations/registry_resolver.py",
+            "operations/dockuri.json",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "interfaceChanges": [
+        "Add operations/registry_resolver.py (resolve_registry_manifests, resolve_registry_paths) and operations/dockuri.json declaring 6 proc://wellmanifest-uriprocess/*/v1 URIs."
+      ],
+      "decision": "Keep existing bundle.json and closed schemas untouched; reuse operations/urn_binding.py and operations/urp_io.py for 3-URN and safe JSON validation.",
+      "responsibilityChanges": false,
+      "rollback": "Revert the merge commit.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "bundle-check passes and all unit tests including test_registry_resolver.py pass with zero skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "git diff --check"
+        ],
+        "evidence": "Clean whitespace check."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS with 0 errors and 0 warnings."
+      }
+    ]
+  }
+}
