@@ -63,7 +63,12 @@ def _hold_flags() -> dict[str, Any]:
     return {"authority": False, "auto_import": False, "execution_allowed": False, "production_gate": "HOLD"}
 
 
-def project_to_registry_bindings(resolution: Mapping[str, Any], *, default_version: str = "0.1.0") -> dict[str, Any]:
+def project_to_registry_bindings(
+    resolution: Mapping[str, Any],
+    *,
+    default_version: str = "0.1.0",
+    use_qualified_logical_names: bool = False,
+) -> dict[str, Any]:
     """Project a uriprocess registry-resolution payload into Registry bindings."""
     operations = resolution.get("operations", [])
     gaps = resolution.get("gaps", [])
@@ -74,8 +79,13 @@ def project_to_registry_bindings(resolution: Mapping[str, Any], *, default_versi
                 continue
             urns = op.get("urns") if isinstance(op.get("urns"), Mapping) else {}
             uri = op.get("uri")
+            logical_name = (
+                str(op.get("qualified_name") or f"{op.get('app', '')}:{op.get('id', '')}")
+                if use_qualified_logical_names
+                else str(op.get("id", ""))
+            )
             bindings.append({
-                "logical_name": str(op.get("id", "")),
+                "logical_name": logical_name,
                 "repository": _normalize_repo(op.get("repository", "")),
                 "process_urn": uri if isinstance(uri, str) else "",
                 "logic_urn": str(urns.get("logic_urn", "")),
@@ -158,12 +168,22 @@ def compare_three_urn_resolvers(
     manifests: Sequence[Mapping[str, Any]],
     *,
     required_logical_names: Sequence[str] = (),
+    logical_name_aliases: Mapping[str, str] | None = None,
+    use_qualified_logical_names: bool = False,
     default_version: str = "0.1.0",
     registry_validator: Callable[[Mapping[str, Any]], list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     """Compare uriprocess resolver output against Registry 3-URN binding validation."""
-    resolution = resolve_registry_manifests(manifests, required_logical_names=required_logical_names)
-    projected = project_to_registry_bindings(resolution, default_version=default_version)
+    resolution = resolve_registry_manifests(
+        manifests,
+        required_logical_names=required_logical_names,
+        logical_name_aliases=logical_name_aliases,
+    )
+    projected = project_to_registry_bindings(
+        resolution,
+        default_version=default_version,
+        use_qualified_logical_names=use_qualified_logical_names,
+    )
     validator = registry_validator or validate_registry_binding_parity
 
     binding_findings: list[dict[str, Any]] = []

@@ -1,0 +1,90 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Fail closed on colliding logical names and support qualified app:op namespaces and explicit aliases (Atlas r6.53 P2)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/registry_resolver.py",
+    "operations/resolver_bridge.py",
+    "tests/test_registry_resolver.py",
+    "tests/test_resolver_bridge.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1b944dbd86f2c066fbd38d22f2ac835020d67e53",
+    "targetBranch": "main",
+    "outcome": "Fail closed on colliding bare logical names in operations/registry_resolver.py (no silent first-wins), add unambiguous qualified_name/by_qualified_name (app:op_id) and explicit logical_name_aliases disambiguation, wire optional qualified/alias pass-through in operations/resolver_bridge.py, and verify with zero-skip unit tests covering validate_return_package.",
+    "nonGoals": [
+      "Read-only catalog resolution only; no execution authority, auto-import, or production release.",
+      "Do not modify bundle.json, operations/dockuri.json, or closed schemas.",
+      "Do not create a third resolver or merge distinct URIs/roles automatically."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep all existing return keys in operations/registry_resolver.py, add qualified_name, by_qualified_name, resolved_aliases, and optional logical_name_aliases, remove bare colliding op_ids from by_logical_name unless explicitly aliased, and thread optional use_qualified_logical_names/logical_name_aliases through operations/resolver_bridge.py.",
+      "components": [
+        {
+          "name": "registry-resolver-collision-policy",
+          "paths": [
+            "operations/registry_resolver.py",
+            "operations/resolver_bridge.py",
+            "tests/test_registry_resolver.py",
+            "tests/test_resolver_bridge.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add optional logical_name_aliases and by_qualified_name/resolved_aliases to resolve_registry_manifests/resolve_registry_paths, and optional use_qualified_logical_names/logical_name_aliases to resolver_bridge helpers."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -B operations/bundle.py --check",
+          "ruff check operations/registry_resolver.py operations/resolver_bridge.py tests/test_registry_resolver.py tests/test_resolver_bridge.py"
+        ],
+        "evidence": "Standard bundle verified and zero ruff errors."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 make test",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "All unittest cases pass including validate_return_package collision/alias tests and governance emits GOV-PASS."
+      }
+    ]
+  }
+}

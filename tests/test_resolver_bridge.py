@@ -280,5 +280,79 @@ class ResolverBridgeTests(unittest.TestCase):
         self.assertEqual(denied["error"], "authority_violation")
 
 
+    def test_compare_bridge_qualified_namespaces_and_alias_passthrough(self) -> None:
+        report_uri = "proc://wellmanifest-report/validate-return-package/v1"
+        va_uri = "proc://wellmanifest-validation-attestation/validate-return-package/v1"
+        manifests = [
+            {
+                "schema": "wellmanifest.dockuri/manifest/v1",
+                "app": "wellmanifest-report",
+                "repository": "https://github.com/wellmanifest/report",
+                "authority": "catalog_only_no_execution_grant",
+                "grants_execution_authority": False,
+                "operations": [
+                    {
+                        "id": "validate_return_package",
+                        "uri": report_uri,
+                        "effects": ["read"],
+                        "runtimeRef": "operations/return_package_validator.py:validate_return_package",
+                        "inputSchema": {"type": "object", "additionalProperties": False},
+                        "outputSchema": {"type": "object"},
+                    }
+                ],
+            },
+            {
+                "schema": "wellmanifest.dockuri/manifest/v1",
+                "app": "wellmanifest-validation-attestation",
+                "repository": "https://github.com/wellmanifest/validation-attestation",
+                "authority": "catalog_only_no_execution_grant",
+                "grants_execution_authority": False,
+                "operations": [
+                    {
+                        "id": "validate_return_package",
+                        "uri": va_uri,
+                        "effects": ["pure"],
+                        "runtimeRef": "src/return_package_validator.py:validate_return_package",
+                        "inputSchema": {"type": "object", "additionalProperties": False},
+                        "outputSchema": {"type": "object"},
+                    }
+                ],
+            },
+        ]
+        qualified = compare_three_urn_resolvers(
+            manifests,
+            required_logical_names=(
+                "wellmanifest-report:validate_return_package",
+                "wellmanifest-validation-attestation:validate_return_package",
+            ),
+            use_qualified_logical_names=True,
+        )
+        self.assertEqual(qualified["status"], "PASS")
+        self.assertEqual(qualified["registry_valid_count"], 2)
+        self.assertEqual(
+            sorted(b["logical_name"] for b in qualified["bindings"]),
+            [
+                "wellmanifest-report:validate_return_package",
+                "wellmanifest-validation-attestation:validate_return_package",
+            ],
+        )
+        self.assertIs(qualified["authority"], False)
+        self.assertEqual(qualified["production_gate"], "HOLD")
+
+        bare_conflict = compare_three_urn_resolvers(
+            manifests,
+            required_logical_names=("validate_return_package",),
+        )
+        self.assertEqual(bare_conflict["status"], "UNKNOWN")
+        self.assertEqual(bare_conflict["gaps"][0]["gap_code"], "GAP-REG-CONFLICT")
+
+        aliased = compare_three_urn_resolvers(
+            manifests,
+            required_logical_names=("validate_return_package",),
+            logical_name_aliases={"validate_return_package": report_uri},
+        )
+        self.assertEqual(aliased["status"], "PASS")
+
+
 if __name__ == "__main__":
     unittest.main()

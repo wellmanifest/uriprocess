@@ -167,7 +167,9 @@ def _empty_result(
         "operations": [],
         "by_uri": {},
         "by_logical_name": {},
+        "by_qualified_name": {},
         "logical_name_collisions": {},
+        "resolved_aliases": {},
         "unresolved_logical_names": unresolved_list,
         "gaps": gaps_list,
         "findings": tuple(findings),
@@ -184,6 +186,7 @@ def resolve_registry_manifests(
     manifests: Sequence[Mapping[str, Any]],
     *,
     required_logical_names: Sequence[str] = (),
+    logical_name_aliases: Mapping[str, str] | None = None,
     max_manifests: int = MAX_MANIFESTS,
     max_operations: int = MAX_OPERATIONS,
 ) -> dict[str, Any]:
@@ -205,6 +208,7 @@ def resolve_registry_manifests(
     entries: list[dict[str, Any]] = []
     by_uri: dict[str, dict[str, Any]] = {}
     by_logical_name: dict[str, dict[str, Any]] = {}
+    by_qualified_name: dict[str, dict[str, Any]] = {}
     logical_groups: dict[str, list[str]] = {}
     seen_uris: set[str] = set()
     total_ops = 0
@@ -284,10 +288,12 @@ def resolve_registry_manifests(
 
             urns = _derive_three_urns(app, op_id, op, findings)
             tags = [str(t) for t in op.get("tags", []) if isinstance(t, str)]
+            qualified_name = f"{app}:{op_id}"
             entry = {
                 "app": app,
                 "repository": repository,
                 "id": op_id,
+                "qualified_name": qualified_name,
                 "name": str(op.get("name", op_id)),
                 "uri": uri,
                 "effects": list(effects) if isinstance(effects, list) else [],
@@ -297,6 +303,10 @@ def resolve_registry_manifests(
             }
             entries.append(entry)
             by_uri[uri] = entry
+            if qualified_name in by_qualified_name:
+                _add_finding(findings, "duplicate_qualified_name")
+            else:
+                by_qualified_name[qualified_name] = entry
             logical_groups.setdefault(op_id, []).append(uri)
             if op_id not in by_logical_name:
                 by_logical_name[op_id] = entry
@@ -308,12 +318,54 @@ def resolve_registry_manifests(
         if len(uris) > 1
     }
 
+    # Fail closed on bare colliding logical names (never keep silent first-wins).
+    for colliding_name in collisions:
+        by_logical_name.pop(colliding_name, None)
+
+    resolved_aliases: dict[str, str] = {}
+    if logical_name_aliases is not None:
+        if not isinstance(logical_name_aliases, Mapping):
+            _add_finding(findings, "invalid_logical_name_alias")
+        else:
+            for alias_name, target_uri in sorted(logical_name_aliases.items()):
+                if (
+                    not isinstance(alias_name, str)
+                    or not alias_name.strip()
+                    or not isinstance(target_uri, str)
+                    or target_uri not in by_uri
+                ):
+                    _add_finding(findings, "invalid_logical_name_alias")
+                    continue
+                target_entry = by_uri[target_uri]
+                if (
+                    (alias_name in collisions and target_uri not in collisions[alias_name])
+                    or (
+                        alias_name not in collisions
+                        and alias_name in by_logical_name
+                        and by_logical_name[alias_name]["uri"] != target_uri
+                    )
+                    or (alias_name not in collisions and target_entry["id"] != alias_name)
+                ):
+                    _add_finding(findings, "invalid_logical_name_alias")
+                    continue
+                by_logical_name[alias_name] = target_entry
+                resolved_aliases[alias_name] = target_uri
+
     unresolved: list[str] = []
-    gaps: list[dict[str, str]] = []
+    gaps: list[dict[str, Any]] = []
     for req_name in required_logical_names:
-        if req_name not in by_logical_name:
-            if req_name not in unresolved:
-                unresolved.append(req_name)
+        if req_name in by_logical_name or req_name in by_qualified_name:
+            continue
+        if req_name not in unresolved:
+            unresolved.append(req_name)
+            if req_name in collisions:
+                gaps.append({
+                    "gap_code": "GAP-REG-CONFLICT",
+                    "logical_name": req_name,
+                    "status": "CONFLICT",
+                    "colliding_uris": list(collisions[req_name]),
+                })
+            else:
                 gaps.append({
                     "gap_code": "GAP-REG-UNRESOLVED",
                     "logical_name": req_name,
@@ -346,7 +398,9 @@ def resolve_registry_manifests(
         "operations": entries,
         "by_uri": dict(sorted(by_uri.items())),
         "by_logical_name": dict(sorted(by_logical_name.items())),
+        "by_qualified_name": dict(sorted(by_qualified_name.items())),
         "logical_name_collisions": collisions,
+        "resolved_aliases": dict(sorted(resolved_aliases.items())),
         "unresolved_logical_names": unresolved,
         "gaps": gaps,
         "findings": tuple(findings),
@@ -379,6 +433,7 @@ def resolve_registry_paths(
     paths: Sequence[str | Path],
     *,
     required_logical_names: Sequence[str] = (),
+    logical_name_aliases: Mapping[str, str] | None = None,
     max_file_bytes: int = MAX_FILE_BYTES,
 ) -> dict[str, Any]:
     """Load DockURI JSON manifests safely (no symlinks, bounded bytes) and resolve them."""
@@ -417,4 +472,5 @@ def resolve_registry_paths(
     return resolve_registry_manifests(
         manifests,
         required_logical_names=required_logical_names,
+        logical_name_aliases=logical_name_aliases,
     )
