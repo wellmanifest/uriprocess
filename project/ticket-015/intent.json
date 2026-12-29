@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-015",
+  "summary": "Add read-only 3-URN, runtimeRef, and registry-binding gap verifier",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-015/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/urn_binding.py",
+    "tests/test_urn_binding.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "48190d2d310d3d8b02276a6e200228373e4035d5",
+    "targetBranch": "main",
+    "outcome": "Add pure-stdlib read-only 3-URN, runtimeRef, and registry-binding gap verifier in operations/urn_binding.py reusing operations/uri_contract.py and operations/urp_io.py, verified by tests/test_urn_binding.py.",
+    "nonGoals": [
+      "Modifying bundle.json, dsl-manifest.json, policy.json, schemas/package.schema.json, VERSION, or existing modules.",
+      "Guessing missing native URIs or granting execution, publication, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Implement operations/urn_binding.py reusing uri_contract.validate_uri_invocation and urp_io helpers to enforce pairwise-distinct inputs/logic/outputs URNs, pinned runtime_ref, semver contract_version, and Atlas r6.47 registry-gap classification (RESOLVED/GAP_UNRESOLVED/INVALID).",
+      "components": [
+        {
+          "name": "urn-binding",
+          "paths": [
+            "operations/urn_binding.py",
+            "tests/test_urn_binding.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add new module operations/urn_binding.py exporting URN_BINDING_SCHEMA, REGISTRY_GAP_SCHEMA, is_valid_urn, is_valid_runtime_ref, validate_process_binding, and classify_registry_bindings."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/urn_binding.py tests/test_urn_binding.py"
+        ],
+        "evidence": "operations/urn_binding.py"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B operations/bundle.py --check",
+          "python3 -B -m unittest discover -s tests -p test_urn_binding.py -v"
+        ],
+        "evidence": "tests/test_urn_binding.py"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 -B -m unittest discover -s tests",
+          "bash project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-015/intent.json"
+      }
+    ]
+  }
+}
