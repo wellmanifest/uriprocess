@@ -392,6 +392,53 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "render_process_contract_markdown",
+      "name": "render_process_contract_markdown",
+      "uri": "proc://wellmanifest-uriprocess/render-process-contract-markdown/v1",
+      "desc": "Render a verified 3-URN process contract profile as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/process_profile_markdown.py:render_process_contract_markdown",
+      "tags": ["uriprocess", "profile", "markdown", "atlas-r666"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["report"],
+        "properties": {
+          "report": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "uri",
+          "profile_digest",
+          "markdown_digest",
+          "markdown",
+          "metadata_only",
+          "executed",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/process-contract-markdown/v1"},
+          "valid": {"const": true},
+          "uri": {"type": "string"},
+          "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown": {"type": "string"},
+          "metadata_only": {"const": true},
+          "executed": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
