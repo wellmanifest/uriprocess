@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-016",
+  "summary": "Add read-only 3-URN and runtimeRef process contract profile verifier",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-016/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/process_profile.py",
+    "tests/test_process_profile.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "48190d2d310d3d8b02276a6e200228373e4035d5",
+    "targetBranch": "main",
+    "outcome": "Add a pure stdlib, strictly additive, read-only uriprocess.contract-profile/v1 verifier validating process URI, 3-URN refs, metadata-only runtimeRef, and DAG edge continuity without modifying the closed uriprocess.invocation/v1 schema or pinned manifest artifacts.",
+    "nonGoals": [
+      "Modifying the closed uriprocess.invocation/v1 schema in operations/uri_contract.py.",
+      "Updating pinned dsl-manifest.json, policy.json, or schemas/package.schema.json artifacts.",
+      "Executing process operations or granting execution, acceptance, or production authority."
+    ],
+    "runtimeDependencies": [],
+    "complexity": "M",
+    "estimatedMinutes": 45,
+    "budgets": {
+      "maxAffectedComponents": 2,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 2,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "components": [
+        {
+          "name": "process-contract-profile-verifier",
+          "paths": [
+            "operations/process_profile.py",
+            "tests/test_process_profile.py"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "interfaceChanges": [
+        "New additive module operations/process_profile.py exporting validate_process_contract and verify_process_contract_graph"
+      ],
+      "decision": "Keep uriprocess.invocation/v1 closed and pinned bundle artifacts untouched; add a pure stdlib additive profile module reusing operations/urp_io.py and operations/uri_contract.py helpers with documented URP-* error codes only.",
+      "responsibilityChanges": false,
+      "rollback": "Revert the commit on main via protected review; no existing files or bundle digests are modified.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "make test"
+        ],
+        "evidence": "All 44 unit tests pass including 7 new contract profile and graph continuity tests emitting only documented URP-* error codes."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B operations/bundle.py --check"
+        ],
+        "evidence": "Standard bundle digests remain verified with zero changes to closed schemas or pinned manifests."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "git diff --check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Whitespace check and local governance gate pass without errors."
+      }
+    ]
+  }
+}
