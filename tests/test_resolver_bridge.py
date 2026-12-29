@@ -14,6 +14,11 @@ MANIFEST_PATH = OPS_DIR / "dockuri.json"
 if str(OPS_DIR) not in sys.path:
     sys.path.insert(0, str(OPS_DIR))
 
+from process_profile import verify_process_contract_graph  # noqa: E402
+from process_profile_markdown import (  # noqa: E402
+    PROCESS_GRAPH_MARKDOWN_SCHEMA,
+    render_process_contract_graph_markdown,
+)
 from registry_resolver import resolve_registry_manifests  # noqa: E402
 from resolver_bridge import (  # noqa: E402
     BRIDGE_REPORT_SCHEMA,
@@ -39,12 +44,12 @@ def _load_manifest() -> dict:
 class ResolverBridgeTests(unittest.TestCase):
     def test_project_and_compare_self_manifest_parity(self) -> None:
         manifest = _load_manifest()
-        self.assertEqual(len(manifest["operations"]), 11)
+        self.assertEqual(len(manifest["operations"]), 12)
 
         resolution = resolve_registry_manifests([manifest])
         projected = project_to_registry_bindings(resolution, default_version="0.3.0")
         self.assertEqual(projected["schema"], REGISTRY_BINDING_SCHEMA)
-        self.assertEqual(projected["binding_count"], 11)
+        self.assertEqual(projected["binding_count"], 12)
         self.assertIs(projected["authority"], False)
         self.assertEqual(projected["production_gate"], "HOLD")
 
@@ -55,7 +60,7 @@ class ResolverBridgeTests(unittest.TestCase):
         compare = compare_three_urn_resolvers([manifest], default_version="0.3.0")
         self.assertEqual(compare["schema"], BRIDGE_REPORT_SCHEMA)
         self.assertEqual(compare["status"], "PASS")
-        self.assertEqual(compare["registry_valid_count"], 11)
+        self.assertEqual(compare["registry_valid_count"], 12)
         self.assertEqual(compare["registry_invalid_count"], 0)
         self.assertEqual(compare["divergences"], [])
         self.assertTrue(compare["parity_digest"].startswith("sha256:"))
@@ -77,7 +82,7 @@ class ResolverBridgeTests(unittest.TestCase):
                     registry_validator=validate_three_urn_binding,
                 )
                 self.assertEqual(cross["status"], "PASS")
-                self.assertEqual(cross["registry_valid_count"], 11)
+                self.assertEqual(cross["registry_valid_count"], 12)
                 self.assertEqual(cross["parity_digest"], compare["parity_digest"])
             except ImportError:
                 pass
@@ -164,23 +169,31 @@ class ResolverBridgeTests(unittest.TestCase):
         }
         parity_report = compare_three_urn_resolvers([manifest])
         inv_report = qualify_synthetic_invocations(manifest, {}, base_dir=ROOT)
+        graph_report = verify_process_contract_graph([descriptor], [])
         cases = {
-            "resolve_registry_manifests": {"kwargs": {"manifests": [manifest]}, "expect_field_equals": {"status": "PASS", "operation_count": 11}},
-            "resolve_registry_paths": {"kwargs": {"paths": [str(MANIFEST_PATH)]}, "expect_field_equals": {"status": "PASS", "operation_count": 11}},
+            "resolve_registry_manifests": {"kwargs": {"manifests": [manifest]}, "expect_field_equals": {"status": "PASS", "operation_count": 12}},
+            "resolve_registry_paths": {"kwargs": {"paths": [str(MANIFEST_PATH)]}, "expect_field_equals": {"status": "PASS", "operation_count": 12}},
             "validate_process_binding": {"kwargs": {"binding": binding}, "expect_keys": ["valid", "binding_digest", "production_gate"]},
             "classify_registry_bindings": {"kwargs": {"bindings": [registry_candidate]}, "expect_keys": ["schema", "status", "findings"]},
             "validate_process_contract": {"kwargs": {"descriptor": descriptor}, "expect_keys": ["valid", "profile_digest", "production_gate"]},
             "verify_process_contract_graph": {"kwargs": {"nodes": [descriptor], "edges": []}, "expect_keys": ["valid", "graph_digest", "production_gate"]},
-            "project_to_registry_bindings": {"kwargs": {"resolution": resolution}, "expect_field_equals": {"binding_count": 11, "production_gate": "HOLD"}},
-            "compare_three_urn_resolvers": {"kwargs": {"manifests": [manifest]}, "expect_field_equals": {"status": "PASS", "registry_valid_count": 11}},
-            "qualify_synthetic_invocations": {"kwargs": {"manifest": manifest, "cases": {}, "base_dir": str(ROOT)}, "expect_field_equals": {"status": "UNKNOWN", "operation_count": 11, "callable_only_count": 11}},
+            "project_to_registry_bindings": {"kwargs": {"resolution": resolution}, "expect_field_equals": {"binding_count": 12, "production_gate": "HOLD"}},
+            "compare_three_urn_resolvers": {"kwargs": {"manifests": [manifest]}, "expect_field_equals": {"status": "PASS", "registry_valid_count": 12}},
+            "qualify_synthetic_invocations": {"kwargs": {"manifest": manifest, "cases": {}, "base_dir": str(ROOT)}, "expect_field_equals": {"status": "UNKNOWN", "operation_count": 12, "callable_only_count": 12}},
             "render_three_urn_parity_markdown": {"kwargs": {"report": parity_report}, "expect_field_equals": {"schema": BRIDGE_MARKDOWN_SCHEMA, "valid": True, "status": "PASS", "production_gate": "HOLD"}},
             "render_synthetic_invocation_qualification_markdown": {"kwargs": {"report": inv_report}, "expect_field_equals": {"schema": INVOCATION_MARKDOWN_SCHEMA, "valid": True, "status": "UNKNOWN", "production_gate": "HOLD"}},
+            "render_process_contract_graph_markdown": {"kwargs": {"report": graph_report}, "expect_field_equals": {"schema": PROCESS_GRAPH_MARKDOWN_SCHEMA, "valid": True, "node_count": 1, "production_gate": "HOLD"}},
         }
         report = qualify_synthetic_invocations(manifest, cases, base_dir=ROOT)
         self.assertEqual(report["schema"], INVOCATION_REPORT_SCHEMA)
         self.assertEqual(report["status"], "PASS", report)
-        self.assertEqual((report["operation_count"], report["callable_count"], report["invoked_pass_count"]), (11, 11, 11))
+        self.assertEqual((report["operation_count"], report["callable_count"], report["invoked_pass_count"]), (12, 12, 12))
+        gmd = render_process_contract_graph_markdown(graph_report)
+        self.assertEqual(gmd, render_process_contract_graph_markdown(graph_report))
+        self.assertIn("# Process Contract Graph", gmd["markdown"])
+        for bad, pat in (({"schema": "x"}, "invalid_process_graph_schema"), ({**graph_report, "production_gate": "GO"}, "hold_invariants_violated"), ({**graph_report, "graph_digest": "sha256:" + "0" * 64}, "graph_digest_mismatch")):
+            with self.assertRaisesRegex(ValueError, pat):
+                render_process_contract_graph_markdown(bad)
         imd = render_synthetic_invocation_qualification_markdown(report)
         self.assertEqual(imd, render_synthetic_invocation_qualification_markdown(report))
         self.assertIn("# Synthetic Invocation Qualification", imd["markdown"])

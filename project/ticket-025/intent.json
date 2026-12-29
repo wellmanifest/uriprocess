@@ -1,0 +1,33 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-025",
+  "summary": "Add standalone process contract graph Markdown renderer and 12th DockURI op",
+  "workstream": "integration",
+  "classification": {"kind": "FEATURE", "priority": "P1", "origin": "requested"},
+  "allowedPaths": [
+    "project/ticket-025/**", "TODO.md", "project/TICKETS.md",
+    "operations/process_profile_markdown.py", "operations/dockuri.json",
+    "tests/test_resolver_bridge.py", "tests/test_registry_resolver.py"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [], "dependsOn": [], "conflictsWith": [], "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "89764ece5e73ef7ff7ccce529fee0af3afa848b8",
+    "targetBranch": "main",
+    "outcome": "Add standalone operations/process_profile_markdown.py with render_process_contract_graph_markdown(), register proc://wellmanifest-uriprocess/render-process-contract-graph-markdown/v1 as the 12th pure op in operations/dockuri.json, and update tests keeping all modules under 500 lines.",
+    "nonGoals": ["Modifying operations/process_profile.py, operations/resolver_parity_markdown.py, or bundle.json."],
+    "complexity": "S", "estimatedMinutes": 15,
+    "budgets": {"maxImplementationFiles": 4, "maxAffectedComponents": 1, "maxPublicInterfaceChanges": 1, "maxRuntimeDependencies": 0},
+    "architecture": {
+      "status": "accepted",
+      "decision": "Standalone stdlib-only pure Markdown renderer with closed 12-key outputSchema.",
+      "components": [{"name": "process-graph-markdown", "paths": ["operations/process_profile_markdown.py", "operations/dockuri.json", "tests/test_resolver_bridge.py", "tests/test_registry_resolver.py"]}],
+      "responsibilityChanges": false,
+      "interfaceChanges": ["Register proc://wellmanifest-uriprocess/render-process-contract-graph-markdown/v1."],
+      "dataChanges": [], "ui": {"impact": "none", "states": [], "evidence": []},
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [{"criterion": "AC-01", "commands": ["PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q", "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"], "evidence": "project/ticket-025/README.md"}]
+  }
+}
