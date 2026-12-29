@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-027",
+  "summary": "urn-binding-markdown",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-027/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/urn_binding_markdown.py",
+    "tests/test_registry_resolver.py",
+    "tests/test_resolver_bridge.py",
+    "tests/test_urn_binding_markdown.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "2f1e6cfbf202264aa4c4a211a9b17b67acfe5e22",
+    "targetBranch": "main",
+    "outcome": "Add standalone operations/urn_binding_markdown.py with canonical report_digest, count, HOLD, and hygiene checks, register 14th DockURI op render_registry_gap_report_markdown, and keep every .py file strictly below 500 lines.",
+    "nonGoals": [
+      "No modification to closed uriprocess.invocation/v1 schema",
+      "No execution or acceptance authority granted"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Standalone renderer operations/urn_binding_markdown.py (139 lines) and standalone test file tests/test_urn_binding_markdown.py (123 lines) keeping test_resolver_bridge.py at 472 lines.",
+      "components": [
+        {
+          "name": "uriprocess-urn-binding-markdown",
+          "paths": [
+            "operations/urn_binding_markdown.py",
+            "operations/dockuri.json",
+            "tests/test_urn_binding_markdown.py",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add render_registry_gap_report_markdown() and register 14th DockURI op."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-027/README.md"
+      }
+    ]
+  }
+}
