@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Publish versioned criterion evidence PR-12.json for UR-01",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-12.json",
+    "tests/test_adapter_fixture.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "a2085cc4b7a90da31d0ccba6a93c3f0af2561a6f",
+    "targetBranch": "main",
+    "outcome": "Publish versioned, host-path-free criterion evidence docs/evidence/PR-12.json for wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835 referencing the independently verified PR #12 merge and pinned adapter fixture SHA-256 digests, without granting acceptance or execution authority.",
+    "nonGoals": [
+      "Modifying operations/*, bundle.json, schemas/*, or fixture files.",
+      "Closing any other Atlas criterion or granting acceptance_granted / execution_authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Store strict JSON evidence matching wellmanifest.urg/criterion-evidence-record/v1alpha1 at docs/evidence/PR-12.json without self-referential evidence_sha256 so audit_criterion_evidence_files hashes the actual file bytes, and guard it with a regression test in tests/test_adapter_fixture.py.",
+      "components": [
+        {
+          "name": "ur-01-evidence",
+          "paths": [
+            "docs/evidence/PR-12.json",
+            "tests/test_adapter_fixture.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_adapter_fixture.py' -v"
+        ],
+        "evidence": "tests/test_adapter_fixture.py"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/evidence/PR-12.json"
+      }
+    ]
+  }
+}

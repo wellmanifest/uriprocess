@@ -1,0 +1,31 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/uriprocess/ur-01",
+  "repository": "wellmanifest/uriprocess",
+  "pr_number": 12,
+  "pr_url": "https://github.com/wellmanifest/uriprocess/pull/12",
+  "head_sha": "b3473a082b2f4d1e8e5d8a4eafa729542b84aeba",
+  "merge_commit": "ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+  "review_id": "PRR_kwDOUT8tUc8AAAABgw5vkA",
+  "decision_id": "D-010-5124",
+  "fixture_files": {
+    "tests/fixtures/pinned-adapter/provenance.json": "03d6812ddd06e14174cdf1ca85bafbca212fe69d7e8581d166d2242d0cbcf99b",
+    "tests/fixtures/pinned-adapter/uriprocess.json": "7b3b38cd032ab753c1d106e59e2c53b45336d78f06fe7899fe64808c28126390"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/uriprocess/ur-01#primary:bf37a4b65351e835",
+      "criterion_version": 1,
+      "criterion_sha256": "bf37a4b65351e835031f294f51e210f3105dcb0980df87432e617b154cf66dca",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/uriprocess/pull/12@ff0d40d11c9e3e413cc63034419b3c6f68d3d744",
+      "observed_at": "2026-12-24T08:54:56Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "verification_command": "python3 -m unittest discover -s tests -p 'test_adapter_fixture.py' -v",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
