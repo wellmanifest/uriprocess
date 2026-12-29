@@ -13,12 +13,23 @@ from collections.abc import Mapping
 from typing import Any
 
 try:
-    from .process_profile import PROCESS_GRAPH_PROFILE_SCHEMA, _canonical_digest
+    from .process_profile import (
+        PROCESS_GRAPH_PROFILE_SCHEMA,
+        PROCESS_PROFILE_SCHEMA,
+        _canonical_digest,
+    )
     from .resolver_parity_markdown import _md_cell, _scan_hygiene
 except ImportError:  # pragma: no cover - direct operations sys.path import
-    from process_profile import PROCESS_GRAPH_PROFILE_SCHEMA, _canonical_digest
+    from process_profile import (
+        PROCESS_GRAPH_PROFILE_SCHEMA,
+        PROCESS_PROFILE_SCHEMA,
+        _canonical_digest,
+    )
     from resolver_parity_markdown import _md_cell, _scan_hygiene
 
+PROCESS_PROFILE_MARKDOWN_SCHEMA = (
+    "wellmanifest.uriprocess/process-contract-markdown/v1"
+)
 PROCESS_GRAPH_MARKDOWN_SCHEMA = (
     "wellmanifest.uriprocess/process-contract-graph-markdown/v1"
 )
@@ -135,6 +146,93 @@ def render_process_contract_graph_markdown(report: Mapping[str, Any]) -> dict[st
         "node_count": node_count,
         "edge_count": edge_count,
         "graph_digest": report["graph_digest"],
+        "markdown_digest": markdown_digest,
+        "markdown": markdown,
+        "metadata_only": True,
+        "executed": False,
+        "execution_allowed": False,
+        "acceptance_granted": False,
+        "production_gate": "HOLD",
+    }
+
+
+def render_process_contract_markdown(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Render a verified process contract profile as deterministic read-only Markdown."""
+    if not isinstance(report, Mapping) or report.get("schema") != PROCESS_PROFILE_SCHEMA:
+        raise ValueError("invalid_process_profile_schema")
+    if report.get("valid") is not True:
+        raise ValueError("invalid_process_profile_valid_flag")
+    if (
+        report.get("metadata_only") is not True
+        or report.get("executed") is not False
+        or report.get("execution_allowed") is not False
+        or report.get("acceptance_granted") is not False
+        or report.get("production_gate") != "HOLD"
+    ):
+        raise ValueError("hold_invariants_violated")
+
+    for field in ("uri", "inputs_urn", "logic_urn", "outputs_urn"):
+        val = report.get(field)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"invalid_process_profile_{field}")
+    if "runtimeRef" not in report or report.get("runtimeRef") is None:
+        raise ValueError("invalid_process_profile_runtime_ref")
+
+    canonical = {
+        "uri": report["uri"],
+        "inputs_urn": report["inputs_urn"],
+        "logic_urn": report["logic_urn"],
+        "outputs_urn": report["outputs_urn"],
+        "runtimeRef": report["runtimeRef"],
+        "contract_version": report.get("contract_version"),
+        "artifact_digest": report.get("artifact_digest"),
+    }
+    if _canonical_digest(canonical) != report.get("profile_digest"):
+        raise ValueError("profile_digest_mismatch")
+
+    sec_findings: list[str] = []
+    _scan_hygiene(report, sec_findings)
+    if sec_findings:
+        raise ValueError(",".join(sec_findings))
+
+    runtime_ref = report["runtimeRef"]
+    if isinstance(runtime_ref, Mapping):
+        rt_display = f"{_md_cell(runtime_ref.get('ref') or runtime_ref.get('id'))}@{_md_cell(runtime_ref.get('version'))}"
+    else:
+        rt_display = _md_cell(runtime_ref)
+
+    lines = [
+        "# Process Contract Profile",
+        "",
+        f"- `profile_digest`: `{_md_cell(report['profile_digest'])}`",
+        f"- `uri`: `{_md_cell(report['uri'])}`",
+        "",
+        "## 3-URN Contract",
+        "",
+        "| Field | Value |",
+        "| --- | --- |",
+        f"| `inputs_urn` | `{_md_cell(report['inputs_urn'])}` |",
+        f"| `logic_urn` | `{_md_cell(report['logic_urn'])}` |",
+        f"| `outputs_urn` | `{_md_cell(report['outputs_urn'])}` |",
+        f"| `runtimeRef` | `{rt_display}` |",
+        f"| `contract_version` | `{_md_cell(report.get('contract_version'))}` |",
+        f"| `artifact_digest` | `{_md_cell(report.get('artifact_digest'))}` |",
+        "",
+        "## Authority Boundaries",
+        "",
+        "- `metadata_only`: `true`",
+        "- `executed`: `false`",
+        "- `execution_allowed`: `false`",
+        "- `acceptance_granted`: `false`",
+        "- `production_gate`: `HOLD`",
+    ]
+    markdown = "\n".join(lines) + "\n"
+    markdown_digest = "sha256:" + hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+    return {
+        "schema": PROCESS_PROFILE_MARKDOWN_SCHEMA,
+        "valid": True,
+        "uri": report["uri"],
+        "profile_digest": report["profile_digest"],
         "markdown_digest": markdown_digest,
         "markdown": markdown,
         "metadata_only": True,

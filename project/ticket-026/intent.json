@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-026",
+  "summary": "process-contract-markdown",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-026/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/process_profile_markdown.py",
+    "tests/test_process_profile_markdown.py",
+    "tests/test_registry_resolver.py",
+    "tests/test_resolver_bridge.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "83b44ef0d4300bf7bd9052fca454816fe5f9e967",
+    "targetBranch": "main",
+    "outcome": "Add deterministic read-only render_process_contract_markdown to operations/process_profile_markdown.py with canonical profile_digest verification, dynamic hygiene scanning, 13th DockURI registration, and standalone tests while keeping every module strictly below 500 lines.",
+    "nonGoals": [
+      "No modification to closed uriprocess.invocation/v1 schema",
+      "No execution or acceptance authority granted"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add renderer to standalone operations/process_profile_markdown.py and tests to tests/test_process_profile_markdown.py to keep all files strictly under 500 lines.",
+      "components": [
+        {
+          "name": "uriprocess-contract-markdown",
+          "paths": [
+            "operations/process_profile_markdown.py",
+            "operations/dockuri.json",
+            "tests/test_process_profile_markdown.py",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add render_process_contract_markdown() and register 13th DockURI op."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-026/README.md"
+      }
+    ]
+  }
+}
