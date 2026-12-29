@@ -1,0 +1,191 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-uriprocess",
+  "repository": "https://github.com/wellmanifest/uriprocess",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "resolve_registry_manifests",
+      "name": "resolve_registry_manifests",
+      "uri": "proc://wellmanifest-uriprocess/resolve-registry-manifests/v1",
+      "desc": "Resolve and validate bounded read-only DockURI manifests into deterministic 3-URN registry entries and gap reports.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/registry_resolver.py:resolve_registry_manifests",
+      "tags": ["uriprocess", "registry", "resolver", "gap-reg-resolve-001"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["manifests"],
+        "properties": {
+          "manifests": {"type": "array", "items": {"type": "object"}},
+          "required_logical_names": {"type": "array", "items": {"type": "string"}},
+          "max_manifests": {"type": "integer", "minimum": 1},
+          "max_operations": {"type": "integer", "minimum": 1}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "valid",
+          "manifest_count",
+          "operation_count",
+          "operations",
+          "by_uri",
+          "by_logical_name",
+          "logical_name_collisions",
+          "unresolved_logical_names",
+          "gaps",
+          "findings",
+          "resolution_digest",
+          "authority",
+          "auto_import",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/registry-resolution/v1"},
+          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
+          "valid": {"type": "boolean"},
+          "manifest_count": {"type": "integer", "minimum": 0},
+          "operation_count": {"type": "integer", "minimum": 0},
+          "operations": {"type": "array", "items": {"type": "object"}},
+          "by_uri": {"type": "object"},
+          "by_logical_name": {"type": "object"},
+          "logical_name_collisions": {"type": "object"},
+          "unresolved_logical_names": {"type": "array", "items": {"type": "string"}},
+          "gaps": {"type": "array", "items": {"type": "object"}},
+          "findings": {"type": "array", "items": {"type": "string"}},
+          "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": false},
+          "auto_import": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
+    },
+    {
+      "id": "resolve_registry_paths",
+      "name": "resolve_registry_paths",
+      "uri": "proc://wellmanifest-uriprocess/resolve-registry-paths/v1",
+      "desc": "Safely load DockURI manifest JSON files (rejecting symlinks, duplicate keys, and oversize files) and resolve them.",
+      "effects": ["read"],
+      "runtimeRef": "operations/registry_resolver.py:resolve_registry_paths",
+      "tags": ["uriprocess", "registry", "resolver", "gap-reg-resolve-001"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paths"],
+        "properties": {
+          "paths": {"type": "array", "items": {"type": "string"}},
+          "required_logical_names": {"type": "array", "items": {"type": "string"}},
+          "max_file_bytes": {"type": "integer", "minimum": 1}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "status", "valid", "resolution_digest", "authority", "production_gate"],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/registry-resolution/v1"},
+          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
+          "valid": {"type": "boolean"},
+          "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "authority": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
+    },
+    {
+      "id": "validate_process_binding",
+      "name": "validate_process_binding",
+      "uri": "proc://wellmanifest-uriprocess/validate-process-binding/v1",
+      "desc": "Validate a single 3-URN and runtimeRef process binding without granting execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/urn_binding.py:validate_process_binding",
+      "tags": ["uriprocess", "urn", "binding"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["binding"],
+        "properties": {
+          "binding": {"type": "object"},
+          "forbid_http_endpoints": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "classify_registry_bindings",
+      "name": "classify_registry_bindings",
+      "uri": "proc://wellmanifest-uriprocess/classify-registry-bindings/v1",
+      "desc": "Classify registry binding candidates and report missing 3-URN or runtimeRef gaps read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/urn_binding.py:classify_registry_bindings",
+      "tags": ["uriprocess", "registry", "gaps"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bindings"],
+        "properties": {
+          "bindings": {"type": "array", "items": {"type": "object"}},
+          "forbid_http_endpoints": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_process_contract",
+      "name": "validate_process_contract",
+      "uri": "proc://wellmanifest-uriprocess/validate-process-contract/v1",
+      "desc": "Validate a uriprocess.contract-profile/v1 descriptor with 3-URN and metadata-only runtimeRef rules.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/process_profile.py:validate_process_contract",
+      "tags": ["uriprocess", "profile", "contract"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["descriptor"],
+        "properties": {
+          "descriptor": {"type": "object"},
+          "allowed_runtime_refs": {"type": ["array", "null"], "items": {"type": "string"}}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "verify_process_contract_graph",
+      "name": "verify_process_contract_graph",
+      "uri": "proc://wellmanifest-uriprocess/verify-process-contract-graph/v1",
+      "desc": "Verify DAG edge continuity and 3-URN compatibility across contract-profile nodes read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/process_profile.py:verify_process_contract_graph",
+      "tags": ["uriprocess", "profile", "dag"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nodes"],
+        "properties": {
+          "nodes": {"type": "array", "items": {"type": "object"}},
+          "edges": {"type": "array", "items": {"type": "object"}},
+          "allowed_runtime_refs": {"type": ["array", "null"], "items": {"type": "string"}},
+          "require_edge_urn_continuity": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
