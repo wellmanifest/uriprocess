@@ -1,0 +1,97 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Add 3-URN resolver parity bridge and synthetic invocation qualifier (Atlas r6.52 P3)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/resolver_bridge.py",
+    "operations/dockuri.json",
+    "tests/test_resolver_bridge.py",
+    "tests/test_registry_resolver.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "64fe052fa2e8373cfa3b0717c1222760daf96fc0",
+    "targetBranch": "main",
+    "outcome": "Read-only 3-URN resolver parity bridge and bounded synthetic invocation qualifier in operations/resolver_bridge.py, registered in operations/dockuri.json (6->9 operations), verified by zero-skip tests in tests/test_resolver_bridge.py.",
+    "nonGoals": [
+      "Read-only synthetic qualification only; no execution authority, auto-import, or production release.",
+      "Do not modify bundle.json or existing closed schemas.",
+      "Do not create new canonical Atlas IDs."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 35,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Compose operations.registry_resolver inside pure-stdlib operations/resolver_bridge.py (<450 lines), append 3 read-only entries to operations/dockuri.json, update the self-manifest count assertion in tests/test_registry_resolver.py, and cover parity + 9/9 synthetic invocations in tests/test_resolver_bridge.py.",
+      "components": [
+        {
+          "name": "resolver-bridge",
+          "paths": [
+            "operations/resolver_bridge.py",
+            "operations/dockuri.json",
+            "tests/test_resolver_bridge.py",
+            "tests/test_registry_resolver.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add project_to_registry_bindings, compare_three_urn_resolvers, and qualify_synthetic_invocations to operations/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wc -l operations/resolver_bridge.py",
+          "python3 -B operations/bundle.py --check"
+        ],
+        "evidence": "File is under 450 lines and Standard bundle: verified."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check operations/resolver_bridge.py tests/test_resolver_bridge.py"
+        ],
+        "evidence": "Zero ruff errors."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 make test",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "All unittest cases pass with zero skips and governance emits GOV-PASS."
+      }
+    ]
+  }
+}

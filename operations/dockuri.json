@@ -186,6 +186,73 @@
       "outputSchema": {
         "type": "object"
       }
+    },
+    {
+      "id": "project_to_registry_bindings",
+      "name": "project_to_registry_bindings",
+      "uri": "proc://wellmanifest-uriprocess/project-to-registry-bindings/v1",
+      "desc": "Project a uriprocess registry-resolution payload into read-only wellmanifest/registry 3-URN operation bindings.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/resolver_bridge.py:project_to_registry_bindings",
+      "tags": ["uriprocess", "registry", "parity", "atlas-r652-p3"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resolution"],
+        "properties": {
+          "resolution": {"type": "object"},
+          "default_version": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "compare_three_urn_resolvers",
+      "name": "compare_three_urn_resolvers",
+      "uri": "proc://wellmanifest-uriprocess/compare-three-urn-resolvers/v1",
+      "desc": "Compare uriprocess manifest resolution against wellmanifest/registry 3-URN binding validation rules.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/resolver_bridge.py:compare_three_urn_resolvers",
+      "tags": ["uriprocess", "registry", "parity", "atlas-r652-p3"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["manifests"],
+        "properties": {
+          "manifests": {"type": "array", "items": {"type": "object"}},
+          "required_logical_names": {"type": "array", "items": {"type": "string"}},
+          "default_version": {"type": "string"},
+          "registry_validator": {"type": ["object", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "qualify_synthetic_invocations",
+      "name": "qualify_synthetic_invocations",
+      "uri": "proc://wellmanifest-uriprocess/qualify-synthetic-invocations/v1",
+      "desc": "Run bounded synthetic invocations for read-only DockURI manifest operations and distinguish callable from invoked states.",
+      "effects": ["read"],
+      "runtimeRef": "operations/resolver_bridge.py:qualify_synthetic_invocations",
+      "tags": ["uriprocess", "qualification", "synthetic", "atlas-r652-p3"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["manifest", "cases"],
+        "properties": {
+          "manifest": {"type": "object"},
+          "cases": {"type": "object"},
+          "base_dir": {"type": ["string", "null"]},
+          "callable_resolver": {"type": ["object", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
     }
   ]
 }

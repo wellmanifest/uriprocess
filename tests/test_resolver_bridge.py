@@ -1,0 +1,284 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for operations.resolver_bridge (Atlas r6.52 P3)."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OPS_DIR = ROOT / "operations"
+MANIFEST_PATH = OPS_DIR / "dockuri.json"
+if str(OPS_DIR) not in sys.path:
+    sys.path.insert(0, str(OPS_DIR))
+
+from registry_resolver import resolve_registry_manifests  # noqa: E402
+from resolver_bridge import (  # noqa: E402
+    BRIDGE_REPORT_SCHEMA,
+    INVOCATION_REPORT_SCHEMA,
+    REGISTRY_BINDING_SCHEMA,
+    compare_three_urn_resolvers,
+    project_to_registry_bindings,
+    qualify_synthetic_invocations,
+    validate_registry_binding_parity,
+)
+
+
+def _load_manifest() -> dict:
+    return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+class ResolverBridgeTests(unittest.TestCase):
+    def test_project_and_compare_self_manifest_parity(self) -> None:
+        manifest = _load_manifest()
+        self.assertEqual(len(manifest["operations"]), 9)
+
+        resolution = resolve_registry_manifests([manifest])
+        projected = project_to_registry_bindings(resolution, default_version="0.3.0")
+        self.assertEqual(projected["schema"], REGISTRY_BINDING_SCHEMA)
+        self.assertEqual(projected["binding_count"], 9)
+        self.assertIs(projected["authority"], False)
+        self.assertEqual(projected["production_gate"], "HOLD")
+
+        for binding in projected["bindings"]:
+            self.assertEqual(binding["repository"], "wellmanifest/uriprocess")
+            self.assertEqual(validate_registry_binding_parity(binding), [])
+
+        compare = compare_three_urn_resolvers([manifest], default_version="0.3.0")
+        self.assertEqual(compare["schema"], BRIDGE_REPORT_SCHEMA)
+        self.assertEqual(compare["status"], "PASS")
+        self.assertEqual(compare["registry_valid_count"], 9)
+        self.assertEqual(compare["registry_invalid_count"], 0)
+        self.assertEqual(compare["divergences"], [])
+        self.assertTrue(compare["parity_digest"].startswith("sha256:"))
+        self.assertIs(compare["authority"], False)
+        self.assertIs(compare["auto_import"], False)
+        self.assertEqual(compare["production_gate"], "HOLD")
+
+        # Cross-check against sibling wellmanifest/registry if importable in this workspace.
+        sibling_src = ROOT.parents[1] / "registry" / "src"
+        if sibling_src.is_dir():
+            if str(sibling_src) not in sys.path:
+                sys.path.insert(0, str(sibling_src))
+            try:
+                from wellmanifest_registry.cross_repo import validate_three_urn_binding
+
+                cross = compare_three_urn_resolvers(
+                    [manifest],
+                    default_version="0.3.0",
+                    registry_validator=validate_three_urn_binding,
+                )
+                self.assertEqual(cross["status"], "PASS")
+                self.assertEqual(cross["registry_valid_count"], 9)
+                self.assertEqual(cross["parity_digest"], compare["parity_digest"])
+            except ImportError:
+                pass
+
+    def test_fail_closed_parity_guards(self) -> None:
+        bad_http = {
+            "schema": "wellmanifest.dockuri/manifest/v1",
+            "app": "demo-app",
+            "repository": "https://github.com/wellmanifest/demo",
+            "authority": "catalog_only_no_execution_grant",
+            "grants_execution_authority": False,
+            "operations": [
+                {
+                    "id": "bad_op",
+                    "uri": "https://example.invalid/mutable",
+                    "effects": ["pure"],
+                    "runtimeRef": "operations/a.py:f",
+                    "inputSchema": {"type": "object", "additionalProperties": False},
+                    "outputSchema": {"type": "object"},
+                }
+            ],
+        }
+        res_http = compare_three_urn_resolvers([bad_http])
+        self.assertEqual(res_http["status"], "FAIL")
+
+        bad_effect_binding = {
+            "logical_name": "write_op",
+            "repository": "wellmanifest/demo",
+            "process_urn": "proc://wellmanifest-demo/write/v1",
+            "logic_urn": "urn:wellmanifest:logic:demo:write:v1",
+            "schema_urn": "urn:wellmanifest:schema:demo:write:input:v1",
+            "runtime_ref": "operations/a.py:f",
+            "version": "0.1.0",
+            "effects": ["write"],
+        }
+        codes = [f["code"] for f in validate_registry_binding_parity(bad_effect_binding)]
+        self.assertIn("REG-XREPO-EFFECT", codes)
+
+        non_distinct = dict(bad_effect_binding)
+        non_distinct["effects"] = ["pure"]
+        non_distinct["logic_urn"] = non_distinct["process_urn"]
+        nd_codes = [f["code"] for f in validate_registry_binding_parity(non_distinct)]
+        self.assertIn("REG-XREPO-URN", nd_codes)
+
+        manifest = _load_manifest()
+        missing = compare_three_urn_resolvers(
+            [manifest],
+            required_logical_names=["missing_operation_xyz"],
+        )
+        self.assertEqual(missing["status"], "UNKNOWN")
+        self.assertTrue(any(g.get("logical_name") == "missing_operation_xyz" for g in missing["gaps"]))
+
+    def test_qualify_all_nine_self_manifest_operations(self) -> None:
+        manifest = _load_manifest()
+        resolution = resolve_registry_manifests([manifest])
+        binding = {
+            "process_uri": "proc://wellmanifest.test/planfile/reconcile/v1",
+            "inputs_urn": "urn:wellmanifest:planfile:reconcile:in:v1",
+            "logic_urn": "urn:wellmanifest:planfile:reconcile:logic:v1",
+            "outputs_urn": "urn:wellmanifest:planfile:reconcile:out:v1",
+            "runtime_ref": "urn:wellmanifest:runtime:python:3.12",
+            "contract_version": "1.0.0",
+            "execution_authority": False,
+            "publication_authority": False,
+            "production_verified": False,
+        }
+        registry_candidate = {
+            "logical_name": "resolve_registry",
+            "native_uri": None,
+            "input_schema_urn": None,
+            "output_schema_urn": None,
+            "runtime_ref": None,
+            "execution_authority": False,
+        }
+        descriptor = {
+            "id": "total",
+            "uri": "https://example.invalid/process/product-total/v2",
+            "inputs_urn": "urn:example:uri2flow:schema:product-lines:v1",
+            "logic_urn": "urn:example:uri2flow:logic:product-total:policy-v1",
+            "outputs_urn": "urn:example:uri2flow:schema:money:v1",
+            "runtimeRef": "urn:example:runtime:policy-static:v1",
+            "contract_version": "0.1.0",
+            "artifact_digest": "sha256:" + ("a" * 64),
+        }
+        cases = {
+            "resolve_registry_manifests": {
+                "kwargs": {"manifests": [manifest]},
+                "expect_field_equals": {"status": "PASS", "operation_count": 9},
+            },
+            "resolve_registry_paths": {
+                "kwargs": {"paths": [str(MANIFEST_PATH)]},
+                "expect_field_equals": {"status": "PASS", "operation_count": 9},
+            },
+            "validate_process_binding": {
+                "kwargs": {"binding": binding},
+                "expect_keys": ["valid", "binding_digest", "production_gate"],
+            },
+            "classify_registry_bindings": {
+                "kwargs": {"bindings": [registry_candidate]},
+                "expect_keys": ["schema", "status", "findings"],
+            },
+            "validate_process_contract": {
+                "kwargs": {"descriptor": descriptor},
+                "expect_keys": ["valid", "profile_digest", "production_gate"],
+            },
+            "verify_process_contract_graph": {
+                "kwargs": {"nodes": [descriptor], "edges": []},
+                "expect_keys": ["valid", "graph_digest", "production_gate"],
+            },
+            "project_to_registry_bindings": {
+                "kwargs": {"resolution": resolution},
+                "expect_field_equals": {"binding_count": 9, "production_gate": "HOLD"},
+            },
+            "compare_three_urn_resolvers": {
+                "kwargs": {"manifests": [manifest]},
+                "expect_field_equals": {"status": "PASS", "registry_valid_count": 9},
+            },
+            "qualify_synthetic_invocations": {
+                "kwargs": {"manifest": manifest, "cases": {}, "base_dir": str(ROOT)},
+                "expect_field_equals": {
+                    "status": "UNKNOWN",
+                    "operation_count": 9,
+                    "callable_only_count": 9,
+                },
+            },
+        }
+        report = qualify_synthetic_invocations(manifest, cases, base_dir=ROOT)
+        self.assertEqual(report["schema"], INVOCATION_REPORT_SCHEMA)
+        self.assertEqual(report["status"], "PASS", report)
+        self.assertEqual(report["operation_count"], 9)
+        self.assertEqual(report["callable_count"], 9)
+        self.assertEqual(report["invoked_pass_count"], 9)
+        self.assertEqual(report["invoked_error_count"], 0)
+        self.assertEqual(report["callable_only_count"], 0)
+        self.assertEqual(report["blocked_count"], 0)
+        self.assertIs(report["authority"], False)
+        self.assertEqual(report["production_gate"], "HOLD")
+
+    def test_qualification_negative_and_boundary_cases(self) -> None:
+        invoked_flag = []
+
+        def unsafe_fn() -> dict:
+            invoked_flag.append(True)
+            return {"ok": True}
+
+        def raising_fn() -> dict:
+            raise RuntimeError("synthetic boom")
+
+        manifest = {
+            "schema": "wellmanifest.dockuri/manifest/v1",
+            "app": "demo",
+            "repository": "https://github.com/wellmanifest/demo",
+            "authority": "catalog_only_no_execution_grant",
+            "grants_execution_authority": False,
+            "operations": [
+                {
+                    "id": "only_callable",
+                    "uri": "proc://demo/callable/v1",
+                    "effects": ["pure"],
+                    "runtimeRef": "operations/x.py:only_callable",
+                    "inputSchema": {"type": "object", "additionalProperties": False, "required": [], "properties": {}},
+                    "outputSchema": {"type": "object"},
+                },
+                {
+                    "id": "unsafe_write",
+                    "uri": "proc://demo/write/v1",
+                    "effects": ["write"],
+                    "runtimeRef": "operations/x.py:unsafe",
+                    "inputSchema": {"type": "object", "additionalProperties": False, "required": [], "properties": {}},
+                    "outputSchema": {"type": "object"},
+                },
+                {
+                    "id": "boom",
+                    "uri": "proc://demo/boom/v1",
+                    "effects": ["pure"],
+                    "runtimeRef": "operations/x.py:boom",
+                    "inputSchema": {"type": "object", "additionalProperties": False, "required": [], "properties": {}},
+                    "outputSchema": {"type": "object"},
+                },
+            ],
+        }
+        mapping = {
+            "operations/x.py:only_callable": lambda: {"ok": True},
+            "operations/x.py:unsafe": unsafe_fn,
+            "operations/x.py:boom": raising_fn,
+        }
+        report = qualify_synthetic_invocations(
+            manifest,
+            {"boom": {"kwargs": {}}, "unsafe_write": {"kwargs": {}}},
+            callable_resolver=mapping.get,
+        )
+        self.assertEqual(invoked_flag, [])
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["callable_only_count"], 1)
+        self.assertEqual(report["blocked_count"], 1)
+        self.assertEqual(report["invoked_error_count"], 1)
+        statuses = {r["id"]: r["status"] for r in report["results"]}
+        self.assertEqual(statuses["only_callable"], "callable_only_not_invoked")
+        self.assertEqual(statuses["unsafe_write"], "blocked_unsafe_effect")
+        self.assertEqual(statuses["boom"], "synthetic_invoked_error")
+
+        bad_auth = dict(manifest)
+        bad_auth["grants_execution_authority"] = True
+        denied = qualify_synthetic_invocations(bad_auth, {}, callable_resolver=mapping.get)
+        self.assertEqual(denied["status"], "FAIL")
+        self.assertEqual(denied["error"], "authority_violation")
+
+
+if __name__ == "__main__":
+    unittest.main()
