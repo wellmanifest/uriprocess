@@ -56,6 +56,12 @@ Odczyt wyłącznie w trybie `read-only` (stan na `2026-12-29T20:32:30Z`) na nast
 | `uritime/urireactor` | `bc3d89ebd52fdc0a616c65d9e9fa51c8bcfe4396` |
 | `semcod/apifit` | `884a3ca4a790cc66777ad17be1cfaff5f18167df` |
 
+<!-- docs:section evidence -->
+## Dowody
+- Maszynowy raport JSON: `docs/analysis/ur-01-independent-acceptance-dossier.report.json` (`wellmanifest.uriprocess/ur-01-independent-acceptance-dossier/v1alpha1`)
+- Plik dowodowy kryterium: `docs/evidence/PR-12.json` (`PR #12`, `head_sha: b3473a082b2f4d1e8e5d8a4eafa729542b84aeba`, `merge_commit: ff0d40d11c9e3e413cc63034419b3c6f68d3d744`, `review_id: PRR_kwDOUT8tUc8AAAABgw5vkA`, `decision_id: D-010-5124`)
+- Referencja scalonej poprawki readbacku: `semcod/planfile#687` (`000cf3b8cffc2d172afb960b4934eea86535b7f3`)
+
 <!-- docs:section facts -->
 ## Fakty
 
