@@ -488,6 +488,53 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "render_process_binding_markdown",
+      "name": "render_process_binding_markdown",
+      "uri": "proc://wellmanifest-uriprocess/render-process-binding-markdown/v1",
+      "desc": "Render a validated 3-URN process binding as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/urn_binding_markdown.py:render_process_binding_markdown",
+      "tags": ["uriprocess", "urn-binding", "markdown", "atlas-r668"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["report"],
+        "properties": {
+          "report": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "process_uri",
+          "binding_digest",
+          "markdown_digest",
+          "markdown",
+          "execution_authority",
+          "publication_authority",
+          "production_verified",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/urn-binding-markdown/v1"},
+          "valid": {"const": true},
+          "process_uri": {"type": "string"},
+          "binding_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown": {"type": "string"},
+          "execution_authority": {"const": false},
+          "publication_authority": {"const": false},
+          "production_verified": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
