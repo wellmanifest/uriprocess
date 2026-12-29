@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-030",
+  "summary": "type remaining 7 DockURI outputSchema contracts for 16/16 coverage",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-030/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "tests/test_dockuri_output_schemas.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "9a47de0adf970bb04ffe446cd52d01414e6a0eef",
+    "targetBranch": "main",
+    "outcome": "Replace the final 7 bare outputSchema blocks in operations/dockuri.json with strict closed Draft 2020-12 schemas to reach 16/16 typed coverage, verified by standalone tests/test_dockuri_output_schemas.py without modifying runtime modules or granting authority.",
+    "nonGoals": [
+      "Do not modify operations/*.py runtime modules.",
+      "Do not modify docs/evidence/PR-12.json.",
+      "Do not grant execution, review, merge, or acceptance authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Type the remaining 7 DockURI outputSchemas verbatim against urn_binding.py, process_profile.py, and resolver_bridge.py return dicts, verified in a new standalone test file to keep all .py files well under 500 lines.",
+      "components": [
+        {
+          "name": "uriprocess-dockuri-output-schemas",
+          "paths": [
+            "operations/dockuri.json",
+            "tests/test_dockuri_output_schemas.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_dockuri_output_schemas.py' -v"
+        ],
+        "evidence": "All 16/16 operations declare closed Draft 2020-12 outputSchemas."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_*.py' -q"
+        ],
+        "evidence": "All unit tests pass under both stdlib Python and .venv with real jsonschema Draft202012Validator."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 errors in wellman check and GOV-PASS from governance-check.sh."
+      }
+    ]
+  }
+}
