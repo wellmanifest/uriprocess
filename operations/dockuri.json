@@ -343,6 +343,55 @@
           "production_gate": {"const": "HOLD"}
         }
       }
+    },
+    {
+      "id": "render_process_contract_graph_markdown",
+      "name": "render_process_contract_graph_markdown",
+      "uri": "proc://wellmanifest-uriprocess/render-process-contract-graph-markdown/v1",
+      "desc": "Render a verified process contract graph as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/process_profile_markdown.py:render_process_contract_graph_markdown",
+      "tags": ["uriprocess", "profile", "dag", "markdown", "atlas-r666"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["report"],
+        "properties": {
+          "report": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "valid",
+          "node_count",
+          "edge_count",
+          "graph_digest",
+          "markdown_digest",
+          "markdown",
+          "metadata_only",
+          "executed",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
+        "properties": {
+          "schema": {"const": "wellmanifest.uriprocess/process-contract-graph-markdown/v1"},
+          "valid": {"type": "boolean"},
+          "node_count": {"type": "integer", "minimum": 0},
+          "edge_count": {"type": "integer", "minimum": 0},
+          "graph_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "markdown": {"type": "string"},
+          "metadata_only": {"const": true},
+          "executed": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false},
+          "production_gate": {"const": "HOLD"}
+        }
+      }
     }
   ]
 }
