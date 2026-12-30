@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-032",
+  "summary": "Recursively close all nested DockURI outputSchemas and align resolver schemas",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-032/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "tests/test_dockuri_output_schemas.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e9b775f6d57d6a2b8facf197fa26f8aa0b3f4abd",
+    "targetBranch": "main",
+    "outcome": "Recursively close all 17 open nested outputSchema fields across operations/dockuri.json, align resolve_registry_manifests and resolve_registry_paths to the full 20-key return shape with zero $ref/$defs, and add permanent recursive-closure plus nested-key regression tests in tests/test_dockuri_output_schemas.py.",
+    "nonGoals": [
+      "Do not modify operations/*.py runtime modules.",
+      "Do not introduce $ref, $recursiveRef, or $dynamicRef in operations/dockuri.json.",
+      "Do not grant execution, review, merge, or acceptance authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Close all open nested objects and align resolver outputSchemas inline with zero-$ref Draft 2020-12 definitions matching operations/*.py return dicts, verified by tests/test_dockuri_output_schemas.py under both stdlib Python and .venv jsonschema.",
+      "components": [
+        {
+          "name": "uriprocess-dockuri-output-schemas",
+          "paths": [
+            "operations/dockuri.json",
+            "tests/test_dockuri_output_schemas.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_dockuri_output_schemas.py' -v"
+        ],
+        "evidence": "All 16/16 outputSchemas are recursively closed with zero $ref keys, live outputs validate, and forged nested keys are rejected."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_*.py' -q"
+        ],
+        "evidence": "All unit tests pass under both stdlib Python and .venv with real jsonschema Draft202012Validator."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh --actor agent"
+        ],
+        "evidence": "0 errors in wellman check and GOV-PASS from governance-check.sh."
+      }
+    ]
+  }
+}
