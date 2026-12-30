@@ -21,7 +21,7 @@ if str(OPS_DIR) not in sys.path:
     sys.path.insert(0, str(OPS_DIR))
 
 from process_profile import validate_process_contract, verify_process_contract_graph  # noqa: E402
-from registry_resolver import resolve_registry_manifests  # noqa: E402
+from registry_resolver import resolve_registry_manifests, resolve_registry_paths  # noqa: E402
 from resolver_bridge import (  # noqa: E402
     compare_three_urn_resolvers,
     project_to_registry_bindings,
@@ -60,6 +60,48 @@ class DockuriOutputSchemaTests(unittest.TestCase):
             self.assertTrue(out_schema.get("properties"), op["id"])
             if Draft202012Validator is not None:
                 Draft202012Validator.check_schema(out_schema)
+
+    def test_all_output_schemas_are_recursively_closed(self) -> None:
+        manifest = _load_manifest()
+        issues: list[str] = []
+        forbidden_ref_keys = ("$ref", "$recursiveRef", "$dynamicRef")
+
+        def _scan(schema: Any, path: str) -> None:
+            if not isinstance(schema, dict):
+                return
+            for ref_key in forbidden_ref_keys:
+                if ref_key in schema:
+                    issues.append(f"{path}: forbidden {ref_key} for CoTutorial repo-registry compatibility")
+            raw_type = schema.get("type")
+            if isinstance(raw_type, list):
+                types = [t for t in raw_type if isinstance(t, str)]
+            elif isinstance(raw_type, str):
+                types = [raw_type]
+            else:
+                types = []
+            if "object" in types:
+                additional = schema.get("additionalProperties")
+                typed_map = isinstance(additional, dict) and bool(additional.get("type"))
+                if additional is not False and not typed_map:
+                    issues.append(f"{path}: open object additionalProperties={additional!r}")
+                for prop_name, prop_schema in (schema.get("properties") or {}).items():
+                    _scan(prop_schema, f"{path}.properties.{prop_name}")
+                if isinstance(additional, dict):
+                    _scan(additional, f"{path}.additionalProperties")
+            if "array" in types:
+                items = schema.get("items")
+                if not isinstance(items, dict):
+                    issues.append(f"{path}: array missing items schema")
+                else:
+                    _scan(items, f"{path}.items")
+            for branch_key in ("anyOf", "oneOf", "allOf"):
+                for idx, branch in enumerate(schema.get(branch_key) or []):
+                    _scan(branch, f"{path}.{branch_key}[{idx}]")
+
+        for op in manifest["operations"]:
+            _scan(op["outputSchema"], f"{op['id']}.outputSchema")
+
+        self.assertEqual(issues, [])
 
     def test_seven_newly_typed_operations_validate_live_outputs(self) -> None:
         manifest = _load_manifest()
@@ -110,7 +152,25 @@ class DockuriOutputSchemaTests(unittest.TestCase):
         )
         _check_schema_and_value(ops["verify_process_contract_graph"]["outputSchema"], graph_res)
 
-        resolution = resolve_registry_manifests([manifest])
+        resolution = resolve_registry_manifests([manifest], required_logical_names=["missing_op_smoke"])
+        _check_schema_and_value(ops["resolve_registry_manifests"]["outputSchema"], resolution)
+
+        path_resolution = resolve_registry_paths([MANIFEST_PATH])
+        _check_schema_and_value(ops["resolve_registry_paths"]["outputSchema"], path_resolution)
+
+        mapping_profile = validate_process_contract(
+            {
+                **node_a,
+                "runtimeRef": {
+                    "ref": "urn:example:runtime:policy-static:v1",
+                    "version": "1.0.0",
+                    "mode": "metadata-only",
+                },
+            },
+            allowed_runtime_refs=_ALLOWED_RT,
+        )
+        _check_schema_and_value(ops["validate_process_contract"]["outputSchema"], mapping_profile)
+
         projected = project_to_registry_bindings(resolution, default_version="0.3.0")
         _check_schema_and_value(ops["project_to_registry_bindings"]["outputSchema"], projected)
 
@@ -149,6 +209,39 @@ class DockuriOutputSchemaTests(unittest.TestCase):
             payload = _roundtrip(sample)
             payload.update(forged_patch)
             self.assertFalse(validator.is_valid(payload), f"{op_id} accepted {forged_patch}")
+
+        # Negative assertions against forged extra keys in nested objects.
+        for op_id, sample, mutator in (
+            (
+                "resolve_registry_manifests",
+                resolution,
+                lambda p: p["operations"][0].update({"extra": True}),
+            ),
+            (
+                "classify_registry_bindings",
+                classify_res,
+                lambda p: p["entries"][0].update({"extra": True}),
+            ),
+            (
+                "verify_process_contract_graph",
+                graph_res,
+                lambda p: p["edges"][0].update({"extra": True}),
+            ),
+            (
+                "project_to_registry_bindings",
+                projected,
+                lambda p: p["bindings"][0].update({"extra": True}),
+            ),
+            (
+                "qualify_synthetic_invocations",
+                qualified,
+                lambda p: p["results"][0].update({"extra": True}),
+            ),
+        ):
+            validator = Draft202012Validator(ops[op_id]["outputSchema"])
+            payload = _roundtrip(sample)
+            mutator(payload)
+            self.assertFalse(validator.is_valid(payload), f"{op_id} accepted nested extra key")
 
 
 if __name__ == "__main__":

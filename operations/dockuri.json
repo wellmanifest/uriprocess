@@ -36,7 +36,9 @@
           "operations",
           "by_uri",
           "by_logical_name",
+          "by_qualified_name",
           "logical_name_collisions",
+          "resolved_aliases",
           "unresolved_logical_names",
           "gaps",
           "findings",
@@ -53,12 +55,188 @@
           "valid": {"type": "boolean"},
           "manifest_count": {"type": "integer", "minimum": 0},
           "operation_count": {"type": "integer", "minimum": 0},
-          "operations": {"type": "array", "items": {"type": "object"}},
-          "by_uri": {"type": "object"},
-          "by_logical_name": {"type": "object"},
-          "logical_name_collisions": {"type": "object"},
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_uri": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_logical_name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_qualified_name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "logical_name_collisions": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "resolved_aliases": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
           "unresolved_logical_names": {"type": "array", "items": {"type": "string"}},
-          "gaps": {"type": "array", "items": {"type": "object"}},
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gap_code", "logical_name", "status"],
+              "properties": {
+                "gap_code": {
+                  "type": "string",
+                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                },
+                "logical_name": {"type": "string"},
+                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
+                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
           "findings": {"type": "array", "items": {"type": "string"}},
           "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": false},
@@ -90,13 +268,222 @@
       "outputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["schema", "status", "valid", "resolution_digest", "authority", "production_gate"],
+        "required": [
+          "schema",
+          "status",
+          "valid",
+          "manifest_count",
+          "operation_count",
+          "operations",
+          "by_uri",
+          "by_logical_name",
+          "by_qualified_name",
+          "logical_name_collisions",
+          "resolved_aliases",
+          "unresolved_logical_names",
+          "gaps",
+          "findings",
+          "resolution_digest",
+          "authority",
+          "auto_import",
+          "execution_allowed",
+          "acceptance_granted",
+          "production_gate"
+        ],
         "properties": {
           "schema": {"const": "wellmanifest.uriprocess/registry-resolution/v1"},
           "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
           "valid": {"type": "boolean"},
+          "manifest_count": {"type": "integer", "minimum": 0},
+          "operation_count": {"type": "integer", "minimum": 0},
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_uri": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_logical_name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "by_qualified_name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "app",
+                "repository",
+                "id",
+                "qualified_name",
+                "name",
+                "uri",
+                "effects",
+                "runtimeRef",
+                "tags",
+                "urns"
+              ],
+              "properties": {
+                "app": {"type": "string"},
+                "repository": {"type": "string"},
+                "id": {"type": "string"},
+                "qualified_name": {"type": "string"},
+                "name": {"type": "string"},
+                "uri": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "runtimeRef": {"type": ["string", "null"]},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "urns": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "logic_urn": {"type": "string"},
+                    "input_schema_urn": {"type": "string"},
+                    "output_schema_urn": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "logical_name_collisions": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "resolved_aliases": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "unresolved_logical_names": {"type": "array", "items": {"type": "string"}},
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gap_code", "logical_name", "status"],
+              "properties": {
+                "gap_code": {
+                  "type": "string",
+                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                },
+                "logical_name": {"type": "string"},
+                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
+                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "findings": {"type": "array", "items": {"type": "string"}},
           "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": false},
+          "auto_import": {"const": false},
+          "execution_allowed": {"const": false},
+          "acceptance_granted": {"const": false},
           "production_gate": {"const": "HOLD"}
         }
       }
@@ -145,7 +532,7 @@
           "inputs_urn": {"type": "string", "minLength": 1},
           "logic_urn": {"type": "string", "minLength": 1},
           "outputs_urn": {"type": "string", "minLength": 1},
-          "runtime_ref": {"type": ["string", "object"]},
+          "runtime_ref": {"type": "string", "minLength": 1},
           "contract_version": {"type": "string", "minLength": 1},
           "execution_authority": {"const": false},
           "publication_authority": {"const": false},
@@ -197,7 +584,24 @@
           "resolved_count": {"type": "integer", "minimum": 0},
           "unresolved_count": {"type": "integer", "minimum": 0},
           "invalid_count": {"type": "integer", "minimum": 0},
-          "entries": {"type": "array", "items": {"type": "object"}},
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["logical_name", "state", "missing_fields", "errors"],
+              "properties": {
+                "logical_name": {"type": ["string", "null"]},
+                "state": {
+                  "type": "string",
+                  "enum": ["RESOLVED", "GAP_UNRESOLVED", "INVALID"]
+                },
+                "missing_fields": {"type": "array", "items": {"type": "string"}},
+                "errors": {"type": "array", "items": {"type": "string"}},
+                "binding_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            }
+          },
           "findings": {"type": "array", "items": {"type": "string"}},
           "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "execution_authority": {"const": false},
@@ -251,7 +655,25 @@
           "inputs_urn": {"type": "string", "minLength": 1},
           "logic_urn": {"type": "string", "minLength": 1},
           "outputs_urn": {"type": "string", "minLength": 1},
-          "runtimeRef": {"type": ["string", "object"]},
+          "runtimeRef": {
+            "anyOf": [
+              {"type": "string", "minLength": 1},
+              {
+                "type": "object",
+                "required": ["version"],
+                "properties": {
+                  "ref": {"type": "string", "minLength": 1},
+                  "id": {"type": "string", "minLength": 1},
+                  "version": {"type": "string", "minLength": 1},
+                  "mode": {"type": "string"},
+                  "execution_allowed": {"const": false}
+                },
+                "additionalProperties": {
+                  "type": ["string", "number", "integer", "boolean", "null"]
+                }
+              }
+            ]
+          },
           "contract_version": {"type": ["string", "null"]},
           "artifact_digest": {"type": ["string", "null"]},
           "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
@@ -276,8 +698,79 @@
         "additionalProperties": false,
         "required": ["nodes"],
         "properties": {
-          "nodes": {"type": "array", "items": {"type": "object"}},
-          "edges": {"type": "array", "items": {"type": "object"}},
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "schema",
+                "valid",
+                "uri",
+                "inputs_urn",
+                "logic_urn",
+                "outputs_urn",
+                "runtimeRef",
+                "contract_version",
+                "artifact_digest",
+                "profile_digest",
+                "metadata_only",
+                "executed",
+                "execution_allowed",
+                "acceptance_granted",
+                "production_gate"
+              ],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "schema": {"const": "uriprocess.contract-profile/v1"},
+                "valid": {"const": true},
+                "uri": {"type": "string", "minLength": 1},
+                "inputs_urn": {"type": "string", "minLength": 1},
+                "logic_urn": {"type": "string", "minLength": 1},
+                "outputs_urn": {"type": "string", "minLength": 1},
+                "runtimeRef": {
+                  "anyOf": [
+                    {"type": "string", "minLength": 1},
+                    {
+                      "type": "object",
+                      "required": ["version"],
+                      "properties": {
+                        "ref": {"type": "string", "minLength": 1},
+                        "id": {"type": "string", "minLength": 1},
+                        "version": {"type": "string", "minLength": 1},
+                        "mode": {"type": "string"},
+                        "execution_allowed": {"const": false}
+                      },
+                      "additionalProperties": {
+                        "type": ["string", "number", "integer", "boolean", "null"]
+                      }
+                    }
+                  ]
+                },
+                "contract_version": {"type": ["string", "null"]},
+                "artifact_digest": {"type": ["string", "null"]},
+                "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+                "metadata_only": {"const": true},
+                "executed": {"const": false},
+                "execution_allowed": {"const": false},
+                "acceptance_granted": {"const": false},
+                "production_gate": {"const": "HOLD"}
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": {
+                "from": {"type": "string", "minLength": 1},
+                "to": {"type": "string", "minLength": 1}
+              }
+            }
+          },
           "allowed_runtime_refs": {"type": ["array", "null"], "items": {"type": "string"}},
           "require_edge_urn_continuity": {"type": "boolean"}
         }
@@ -306,8 +799,79 @@
           "node_count": {"type": "integer", "minimum": 0},
           "edge_count": {"type": "integer", "minimum": 0},
           "topological_order": {"type": "array", "items": {"type": "string"}},
-          "nodes": {"type": "array", "items": {"type": "object"}},
-          "edges": {"type": "array", "items": {"type": "object"}},
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "schema",
+                "valid",
+                "uri",
+                "inputs_urn",
+                "logic_urn",
+                "outputs_urn",
+                "runtimeRef",
+                "contract_version",
+                "artifact_digest",
+                "profile_digest",
+                "metadata_only",
+                "executed",
+                "execution_allowed",
+                "acceptance_granted",
+                "production_gate"
+              ],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "schema": {"const": "uriprocess.contract-profile/v1"},
+                "valid": {"const": true},
+                "uri": {"type": "string", "minLength": 1},
+                "inputs_urn": {"type": "string", "minLength": 1},
+                "logic_urn": {"type": "string", "minLength": 1},
+                "outputs_urn": {"type": "string", "minLength": 1},
+                "runtimeRef": {
+                  "anyOf": [
+                    {"type": "string", "minLength": 1},
+                    {
+                      "type": "object",
+                      "required": ["version"],
+                      "properties": {
+                        "ref": {"type": "string", "minLength": 1},
+                        "id": {"type": "string", "minLength": 1},
+                        "version": {"type": "string", "minLength": 1},
+                        "mode": {"type": "string"},
+                        "execution_allowed": {"const": false}
+                      },
+                      "additionalProperties": {
+                        "type": ["string", "number", "integer", "boolean", "null"]
+                      }
+                    }
+                  ]
+                },
+                "contract_version": {"type": ["string", "null"]},
+                "artifact_digest": {"type": ["string", "null"]},
+                "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+                "metadata_only": {"const": true},
+                "executed": {"const": false},
+                "execution_allowed": {"const": false},
+                "acceptance_granted": {"const": false},
+                "production_gate": {"const": "HOLD"}
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": {
+                "from": {"type": "string", "minLength": 1},
+                "to": {"type": "string", "minLength": 1}
+              }
+            }
+          },
           "graph_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "metadata_only": {"const": true},
           "executed": {"const": false},
@@ -352,8 +916,53 @@
           "schema": {"const": "wellmanifest.registry/operation-binding/v1alpha1"},
           "binding_schema": {"const": "wellmanifest.registry/operation-binding/v1alpha1"},
           "binding_count": {"type": "integer", "minimum": 0},
-          "bindings": {"type": "array", "items": {"type": "object"}},
-          "unresolved_gaps": {"type": "array", "items": {"type": "object"}},
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "logical_name",
+                "repository",
+                "process_urn",
+                "logic_urn",
+                "schema_urn",
+                "runtime_ref",
+                "version",
+                "effects",
+                "uri"
+              ],
+              "properties": {
+                "logical_name": {"type": "string"},
+                "repository": {"type": "string"},
+                "process_urn": {"type": "string"},
+                "logic_urn": {"type": "string"},
+                "schema_urn": {"type": "string"},
+                "runtime_ref": {"type": ["string", "null"]},
+                "version": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "uri": {"type": ["string", "null"]},
+                "gap_code": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "unresolved_gaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gap_code", "logical_name", "status"],
+              "properties": {
+                "gap_code": {
+                  "type": "string",
+                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                },
+                "logical_name": {"type": "string"},
+                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
+                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
           "authority": {"const": false},
           "auto_import": {"const": false},
           "execution_allowed": {"const": false},
@@ -407,10 +1016,89 @@
           "uriprocess_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "registry_valid_count": {"type": "integer", "minimum": 0},
           "registry_invalid_count": {"type": "integer", "minimum": 0},
-          "binding_findings": {"type": "array", "items": {"type": "object"}},
-          "divergences": {"type": "array", "items": {"type": "object"}},
-          "gaps": {"type": "array", "items": {"type": "object"}},
-          "bindings": {"type": "array", "items": {"type": "object"}},
+          "binding_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["logical_name", "uri", "findings"],
+              "properties": {
+                "logical_name": {"type": "string"},
+                "uri": {"type": ["string", "null"]},
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["code", "detail"],
+                    "properties": {
+                      "code": {"type": "string"},
+                      "detail": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "divergences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "detail"],
+              "properties": {
+                "code": {"type": "string"},
+                "detail": {"type": "string"}
+              }
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gap_code", "logical_name", "status"],
+              "properties": {
+                "gap_code": {
+                  "type": "string",
+                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                },
+                "logical_name": {"type": "string"},
+                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
+                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "logical_name",
+                "repository",
+                "process_urn",
+                "logic_urn",
+                "schema_urn",
+                "runtime_ref",
+                "version",
+                "effects",
+                "uri"
+              ],
+              "properties": {
+                "logical_name": {"type": "string"},
+                "repository": {"type": "string"},
+                "process_urn": {"type": "string"},
+                "logic_urn": {"type": "string"},
+                "schema_urn": {"type": "string"},
+                "runtime_ref": {"type": ["string", "null"]},
+                "version": {"type": "string"},
+                "effects": {"type": "array", "items": {"type": "string"}},
+                "uri": {"type": ["string", "null"]},
+                "gap_code": {"type": ["string", "null"]}
+              }
+            }
+          },
           "parity_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": false},
           "auto_import": {"const": false},
@@ -466,7 +1154,32 @@
           "invoked_error_count": {"type": "integer", "minimum": 0},
           "callable_only_count": {"type": "integer", "minimum": 0},
           "blocked_count": {"type": "integer", "minimum": 0},
-          "results": {"type": "array", "items": {"type": "object"}},
+          "error": {"type": "string"},
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "status"],
+              "properties": {
+                "id": {"type": ["string", "null"]},
+                "runtimeRef": {"type": ["string", "null"]},
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "blocked_unsafe_effect",
+                    "missing_callable",
+                    "signature_mismatch",
+                    "callable_only_not_invoked",
+                    "synthetic_invoked_error",
+                    "synthetic_invoked_pass"
+                  ]
+                },
+                "error_type": {"type": "string"},
+                "error_message": {"type": "string"}
+              }
+            }
+          },
           "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "authority": {"const": false},
           "auto_import": {"const": false},
