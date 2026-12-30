@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-033",
+  "summary": "Harden nested DockURI inputSchema objects fail-closed",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-033/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "tests/test_dockuri_output_schemas.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "368d18bce1d27062c82caef14b29c05b94b9d998",
+    "targetBranch": "main",
+    "outcome": "Harden all 15 unclosed nested inputSchema objects across all 16 operations in operations/dockuri.json (reusing closed outputSchema contracts for report renderers and resolution inputs, zero $ref/$recursiveRef/$dynamicRef) and extend tests/test_dockuri_output_schemas.py to recursively verify both inputSchema and outputSchema.",
+    "nonGoals": [
+      "Do not modify operations/*.py runtime modules.",
+      "Do not introduce $ref, $recursiveRef, or $dynamicRef in operations/dockuri.json."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Reuse closed outputSchema definitions for report-rendering and resolution inputs, apply explicit typed JSON-value additionalProperties to dynamic input objects (zero $ref), and scan both inputSchema and outputSchema recursively in test_dockuri_output_schemas.py.",
+      "components": [
+        {
+          "name": "uriprocess-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "tests/test_dockuri_output_schemas.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh --actor agent",
+          "PYTHONDONTWRITEBYTECODE=1 wellman check"
+        ],
+        "evidence": "All tests pass under stdlib Python and .venv jsonschema including recursive inputSchema+outputSchema closure and zero-$ref guard; GOV-PASS; wellman check 0 errors."
+      }
+    ]
+  }
+}

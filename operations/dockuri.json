@@ -10,18 +10,54 @@
       "name": "resolve_registry_manifests",
       "uri": "proc://wellmanifest-uriprocess/resolve-registry-manifests/v1",
       "desc": "Resolve and validate bounded read-only DockURI manifests into deterministic 3-URN registry entries and gap reports.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/registry_resolver.py:resolve_registry_manifests",
-      "tags": ["uriprocess", "registry", "resolver", "gap-reg-resolve-001"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "resolver",
+        "gap-reg-resolve-001"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["manifests"],
+        "required": [
+          "manifests"
+        ],
         "properties": {
-          "manifests": {"type": "array", "items": {"type": "object"}},
-          "required_logical_names": {"type": "array", "items": {"type": "string"}},
-          "max_manifests": {"type": "integer", "minimum": 1},
-          "max_operations": {"type": "integer", "minimum": 1}
+          "manifests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "required_logical_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_manifests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_operations": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       },
       "outputSchema": {
@@ -50,11 +86,28 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/registry-resolution/v1"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "valid": {"type": "boolean"},
-          "manifest_count": {"type": "integer", "minimum": 0},
-          "operation_count": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.uriprocess/registry-resolution/v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "manifest_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "operation_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "operations": {
             "type": "array",
             "items": {
@@ -73,22 +126,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -112,22 +198,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -151,22 +270,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -190,22 +342,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -213,37 +398,87 @@
           },
           "logical_name_collisions": {
             "type": "object",
-            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           },
           "resolved_aliases": {
             "type": "object",
-            "additionalProperties": {"type": "string"}
+            "additionalProperties": {
+              "type": "string"
+            }
           },
-          "unresolved_logical_names": {"type": "array", "items": {"type": "string"}},
+          "unresolved_logical_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "gaps": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["gap_code", "logical_name", "status"],
+              "required": [
+                "gap_code",
+                "logical_name",
+                "status"
+              ],
               "properties": {
                 "gap_code": {
                   "type": "string",
-                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                  "enum": [
+                    "GAP-REG-CONFLICT",
+                    "GAP-REG-UNRESOLVED"
+                  ]
                 },
-                "logical_name": {"type": "string"},
-                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
-                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+                "logical_name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "CONFLICT",
+                    "UNRESOLVED"
+                  ]
+                },
+                "colliding_uris": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -252,17 +487,39 @@
       "name": "resolve_registry_paths",
       "uri": "proc://wellmanifest-uriprocess/resolve-registry-paths/v1",
       "desc": "Safely load DockURI manifest JSON files (rejecting symlinks, duplicate keys, and oversize files) and resolve them.",
-      "effects": ["read"],
+      "effects": [
+        "read"
+      ],
       "runtimeRef": "operations/registry_resolver.py:resolve_registry_paths",
-      "tags": ["uriprocess", "registry", "resolver", "gap-reg-resolve-001"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "resolver",
+        "gap-reg-resolve-001"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["paths"],
+        "required": [
+          "paths"
+        ],
         "properties": {
-          "paths": {"type": "array", "items": {"type": "string"}},
-          "required_logical_names": {"type": "array", "items": {"type": "string"}},
-          "max_file_bytes": {"type": "integer", "minimum": 1}
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_logical_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_file_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       },
       "outputSchema": {
@@ -291,11 +548,28 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/registry-resolution/v1"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "valid": {"type": "boolean"},
-          "manifest_count": {"type": "integer", "minimum": 0},
-          "operation_count": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.uriprocess/registry-resolution/v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "manifest_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "operation_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "operations": {
             "type": "array",
             "items": {
@@ -314,22 +588,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -353,22 +660,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -392,22 +732,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -431,22 +804,55 @@
                 "urns"
               ],
               "properties": {
-                "app": {"type": "string"},
-                "repository": {"type": "string"},
-                "id": {"type": "string"},
-                "qualified_name": {"type": "string"},
-                "name": {"type": "string"},
-                "uri": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "runtimeRef": {"type": ["string", "null"]},
-                "tags": {"type": "array", "items": {"type": "string"}},
+                "app": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "qualified_name": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "urns": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "logic_urn": {"type": "string"},
-                    "input_schema_urn": {"type": "string"},
-                    "output_schema_urn": {"type": "string"}
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "input_schema_urn": {
+                      "type": "string"
+                    },
+                    "output_schema_urn": {
+                      "type": "string"
+                    }
                   }
                 }
               }
@@ -454,37 +860,87 @@
           },
           "logical_name_collisions": {
             "type": "object",
-            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           },
           "resolved_aliases": {
             "type": "object",
-            "additionalProperties": {"type": "string"}
+            "additionalProperties": {
+              "type": "string"
+            }
           },
-          "unresolved_logical_names": {"type": "array", "items": {"type": "string"}},
+          "unresolved_logical_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "gaps": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["gap_code", "logical_name", "status"],
+              "required": [
+                "gap_code",
+                "logical_name",
+                "status"
+              ],
               "properties": {
                 "gap_code": {
                   "type": "string",
-                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                  "enum": [
+                    "GAP-REG-CONFLICT",
+                    "GAP-REG-UNRESOLVED"
+                  ]
                 },
-                "logical_name": {"type": "string"},
-                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
-                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+                "logical_name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "CONFLICT",
+                    "UNRESOLVED"
+                  ]
+                },
+                "colliding_uris": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "resolution_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -493,16 +949,39 @@
       "name": "validate_process_binding",
       "uri": "proc://wellmanifest-uriprocess/validate-process-binding/v1",
       "desc": "Validate a single 3-URN and runtimeRef process binding without granting execution authority.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/urn_binding.py:validate_process_binding",
-      "tags": ["uriprocess", "urn", "binding"],
+      "tags": [
+        "uriprocess",
+        "urn",
+        "binding"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["binding"],
+        "required": [
+          "binding"
+        ],
         "properties": {
-          "binding": {"type": "object"},
-          "forbid_http_endpoints": {"type": "boolean"}
+          "binding": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "forbid_http_endpoints": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
@@ -525,20 +1004,56 @@
           "binding_digest"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/urn-binding/v1"},
-          "valid": {"const": true},
-          "process_uri": {"type": "string", "minLength": 1},
-          "scheme": {"type": "string", "minLength": 1},
-          "inputs_urn": {"type": "string", "minLength": 1},
-          "logic_urn": {"type": "string", "minLength": 1},
-          "outputs_urn": {"type": "string", "minLength": 1},
-          "runtime_ref": {"type": "string", "minLength": 1},
-          "contract_version": {"type": "string", "minLength": 1},
-          "execution_authority": {"const": false},
-          "publication_authority": {"const": false},
-          "production_verified": {"const": false},
-          "production_gate": {"const": "HOLD"},
-          "binding_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/urn-binding/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "process_uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scheme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs_urn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logic_urn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputs_urn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contract_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_authority": {
+            "const": false
+          },
+          "publication_authority": {
+            "const": false
+          },
+          "production_verified": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "binding_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     },
@@ -547,16 +1062,42 @@
       "name": "classify_registry_bindings",
       "uri": "proc://wellmanifest-uriprocess/classify-registry-bindings/v1",
       "desc": "Classify registry binding candidates and report missing 3-URN or runtimeRef gaps read-only.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/urn_binding.py:classify_registry_bindings",
-      "tags": ["uriprocess", "registry", "gaps"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "gaps"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["bindings"],
+        "required": [
+          "bindings"
+        ],
         "properties": {
-          "bindings": {"type": "array", "items": {"type": "object"}},
-          "forbid_http_endpoints": {"type": "boolean"}
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "forbid_http_endpoints": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
@@ -578,36 +1119,100 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/registry-gap-report/v1"},
-          "status": {"type": "string", "enum": ["COMPLETE", "GAP_REQUIRED", "INVALID"]},
-          "total": {"type": "integer", "minimum": 0},
-          "resolved_count": {"type": "integer", "minimum": 0},
-          "unresolved_count": {"type": "integer", "minimum": 0},
-          "invalid_count": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.uriprocess/registry-gap-report/v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "GAP_REQUIRED",
+              "INVALID"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resolved_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unresolved_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invalid_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "entries": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["logical_name", "state", "missing_fields", "errors"],
+              "required": [
+                "logical_name",
+                "state",
+                "missing_fields",
+                "errors"
+              ],
               "properties": {
-                "logical_name": {"type": ["string", "null"]},
+                "logical_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "state": {
                   "type": "string",
-                  "enum": ["RESOLVED", "GAP_UNRESOLVED", "INVALID"]
+                  "enum": [
+                    "RESOLVED",
+                    "GAP_UNRESOLVED",
+                    "INVALID"
+                  ]
                 },
-                "missing_fields": {"type": "array", "items": {"type": "string"}},
-                "errors": {"type": "array", "items": {"type": "string"}},
-                "binding_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+                "missing_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "binding_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
               }
             }
           },
-          "findings": {"type": "array", "items": {"type": "string"}},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "execution_authority": {"const": false},
-          "publication_authority": {"const": false},
-          "production_verified": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "execution_authority": {
+            "const": false
+          },
+          "publication_authority": {
+            "const": false
+          },
+          "production_verified": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -616,16 +1221,45 @@
       "name": "validate_process_contract",
       "uri": "proc://wellmanifest-uriprocess/validate-process-contract/v1",
       "desc": "Validate a uriprocess.contract-profile/v1 descriptor with 3-URN and metadata-only runtimeRef rules.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/process_profile.py:validate_process_contract",
-      "tags": ["uriprocess", "profile", "contract"],
+      "tags": [
+        "uriprocess",
+        "profile",
+        "contract"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["descriptor"],
+        "required": [
+          "descriptor"
+        ],
         "properties": {
-          "descriptor": {"type": "object"},
-          "allowed_runtime_refs": {"type": ["array", "null"], "items": {"type": "string"}}
+          "descriptor": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "allowed_runtime_refs": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
         }
       },
       "outputSchema": {
@@ -649,39 +1283,102 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "uriprocess.contract-profile/v1"},
-          "valid": {"const": true},
-          "uri": {"type": "string", "minLength": 1},
-          "inputs_urn": {"type": "string", "minLength": 1},
-          "logic_urn": {"type": "string", "minLength": 1},
-          "outputs_urn": {"type": "string", "minLength": 1},
+          "schema": {
+            "const": "uriprocess.contract-profile/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs_urn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logic_urn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputs_urn": {
+            "type": "string",
+            "minLength": 1
+          },
           "runtimeRef": {
             "anyOf": [
-              {"type": "string", "minLength": 1},
+              {
+                "type": "string",
+                "minLength": 1
+              },
               {
                 "type": "object",
-                "required": ["version"],
+                "required": [
+                  "version"
+                ],
                 "properties": {
-                  "ref": {"type": "string", "minLength": 1},
-                  "id": {"type": "string", "minLength": 1},
-                  "version": {"type": "string", "minLength": 1},
-                  "mode": {"type": "string"},
-                  "execution_allowed": {"const": false}
+                  "ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "execution_allowed": {
+                    "const": false
+                  }
                 },
                 "additionalProperties": {
-                  "type": ["string", "number", "integer", "boolean", "null"]
+                  "type": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "null"
+                  ]
                 }
               }
             ]
           },
-          "contract_version": {"type": ["string", "null"]},
-          "artifact_digest": {"type": ["string", "null"]},
-          "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "metadata_only": {"const": true},
-          "executed": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "contract_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artifact_digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "profile_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "metadata_only": {
+            "const": true
+          },
+          "executed": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -690,13 +1387,21 @@
       "name": "verify_process_contract_graph",
       "uri": "proc://wellmanifest-uriprocess/verify-process-contract-graph/v1",
       "desc": "Verify DAG edge continuity and 3-URN compatibility across contract-profile nodes read-only.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/process_profile.py:verify_process_contract_graph",
-      "tags": ["uriprocess", "profile", "dag"],
+      "tags": [
+        "uriprocess",
+        "profile",
+        "dag"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["nodes"],
+        "required": [
+          "nodes"
+        ],
         "properties": {
           "nodes": {
             "type": "array",
@@ -722,40 +1427,106 @@
                 "production_gate"
               ],
               "properties": {
-                "id": {"type": "string", "minLength": 1},
-                "schema": {"const": "uriprocess.contract-profile/v1"},
-                "valid": {"const": true},
-                "uri": {"type": "string", "minLength": 1},
-                "inputs_urn": {"type": "string", "minLength": 1},
-                "logic_urn": {"type": "string", "minLength": 1},
-                "outputs_urn": {"type": "string", "minLength": 1},
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "schema": {
+                  "const": "uriprocess.contract-profile/v1"
+                },
+                "valid": {
+                  "const": true
+                },
+                "uri": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "logic_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "runtimeRef": {
                   "anyOf": [
-                    {"type": "string", "minLength": 1},
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
                     {
                       "type": "object",
-                      "required": ["version"],
+                      "required": [
+                        "version"
+                      ],
                       "properties": {
-                        "ref": {"type": "string", "minLength": 1},
-                        "id": {"type": "string", "minLength": 1},
-                        "version": {"type": "string", "minLength": 1},
-                        "mode": {"type": "string"},
-                        "execution_allowed": {"const": false}
+                        "ref": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "execution_allowed": {
+                          "const": false
+                        }
                       },
                       "additionalProperties": {
-                        "type": ["string", "number", "integer", "boolean", "null"]
+                        "type": [
+                          "string",
+                          "number",
+                          "integer",
+                          "boolean",
+                          "null"
+                        ]
                       }
                     }
                   ]
                 },
-                "contract_version": {"type": ["string", "null"]},
-                "artifact_digest": {"type": ["string", "null"]},
-                "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-                "metadata_only": {"const": true},
-                "executed": {"const": false},
-                "execution_allowed": {"const": false},
-                "acceptance_granted": {"const": false},
-                "production_gate": {"const": "HOLD"}
+                "contract_version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "artifact_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "profile_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "metadata_only": {
+                  "const": true
+                },
+                "executed": {
+                  "const": false
+                },
+                "execution_allowed": {
+                  "const": false
+                },
+                "acceptance_granted": {
+                  "const": false
+                },
+                "production_gate": {
+                  "const": "HOLD"
+                }
               }
             }
           },
@@ -764,15 +1535,34 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["from", "to"],
+              "required": [
+                "from",
+                "to"
+              ],
               "properties": {
-                "from": {"type": "string", "minLength": 1},
-                "to": {"type": "string", "minLength": 1}
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           },
-          "allowed_runtime_refs": {"type": ["array", "null"], "items": {"type": "string"}},
-          "require_edge_urn_continuity": {"type": "boolean"}
+          "allowed_runtime_refs": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "require_edge_urn_continuity": {
+            "type": "boolean"
+          }
         }
       },
       "outputSchema": {
@@ -794,11 +1584,26 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "uriprocess.contract-graph-profile/v1"},
-          "valid": {"const": true},
-          "node_count": {"type": "integer", "minimum": 0},
-          "edge_count": {"type": "integer", "minimum": 0},
-          "topological_order": {"type": "array", "items": {"type": "string"}},
+          "schema": {
+            "const": "uriprocess.contract-graph-profile/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "node_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edge_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "topological_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "nodes": {
             "type": "array",
             "items": {
@@ -823,40 +1628,106 @@
                 "production_gate"
               ],
               "properties": {
-                "id": {"type": "string", "minLength": 1},
-                "schema": {"const": "uriprocess.contract-profile/v1"},
-                "valid": {"const": true},
-                "uri": {"type": "string", "minLength": 1},
-                "inputs_urn": {"type": "string", "minLength": 1},
-                "logic_urn": {"type": "string", "minLength": 1},
-                "outputs_urn": {"type": "string", "minLength": 1},
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "schema": {
+                  "const": "uriprocess.contract-profile/v1"
+                },
+                "valid": {
+                  "const": true
+                },
+                "uri": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "logic_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outputs_urn": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "runtimeRef": {
                   "anyOf": [
-                    {"type": "string", "minLength": 1},
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
                     {
                       "type": "object",
-                      "required": ["version"],
+                      "required": [
+                        "version"
+                      ],
                       "properties": {
-                        "ref": {"type": "string", "minLength": 1},
-                        "id": {"type": "string", "minLength": 1},
-                        "version": {"type": "string", "minLength": 1},
-                        "mode": {"type": "string"},
-                        "execution_allowed": {"const": false}
+                        "ref": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "execution_allowed": {
+                          "const": false
+                        }
                       },
                       "additionalProperties": {
-                        "type": ["string", "number", "integer", "boolean", "null"]
+                        "type": [
+                          "string",
+                          "number",
+                          "integer",
+                          "boolean",
+                          "null"
+                        ]
                       }
                     }
                   ]
                 },
-                "contract_version": {"type": ["string", "null"]},
-                "artifact_digest": {"type": ["string", "null"]},
-                "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-                "metadata_only": {"const": true},
-                "executed": {"const": false},
-                "execution_allowed": {"const": false},
-                "acceptance_granted": {"const": false},
-                "production_gate": {"const": "HOLD"}
+                "contract_version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "artifact_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "profile_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "metadata_only": {
+                  "const": true
+                },
+                "executed": {
+                  "const": false
+                },
+                "execution_allowed": {
+                  "const": false
+                },
+                "acceptance_granted": {
+                  "const": false
+                },
+                "production_gate": {
+                  "const": "HOLD"
+                }
               }
             }
           },
@@ -865,19 +1736,41 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["from", "to"],
+              "required": [
+                "from",
+                "to"
+              ],
               "properties": {
-                "from": {"type": "string", "minLength": 1},
-                "to": {"type": "string", "minLength": 1}
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           },
-          "graph_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "metadata_only": {"const": true},
-          "executed": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "graph_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "metadata_only": {
+            "const": true
+          },
+          "executed": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -886,16 +1779,447 @@
       "name": "project_to_registry_bindings",
       "uri": "proc://wellmanifest-uriprocess/project-to-registry-bindings/v1",
       "desc": "Project a uriprocess registry-resolution payload into read-only wellmanifest/registry 3-URN operation bindings.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/resolver_bridge.py:project_to_registry_bindings",
-      "tags": ["uriprocess", "registry", "parity", "atlas-r652-p3"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "parity",
+        "atlas-r652-p3"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["resolution"],
+        "required": [
+          "resolution"
+        ],
         "properties": {
-          "resolution": {"type": "object"},
-          "default_version": {"type": "string"}
+          "resolution": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "status",
+              "valid",
+              "manifest_count",
+              "operation_count",
+              "operations",
+              "by_uri",
+              "by_logical_name",
+              "by_qualified_name",
+              "logical_name_collisions",
+              "resolved_aliases",
+              "unresolved_logical_names",
+              "gaps",
+              "findings",
+              "resolution_digest",
+              "authority",
+              "auto_import",
+              "execution_allowed",
+              "acceptance_granted",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "wellmanifest.uriprocess/registry-resolution/v1"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "UNKNOWN",
+                  "FAIL"
+                ]
+              },
+              "valid": {
+                "type": "boolean"
+              },
+              "manifest_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "operation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "app",
+                    "repository",
+                    "id",
+                    "qualified_name",
+                    "name",
+                    "uri",
+                    "effects",
+                    "runtimeRef",
+                    "tags",
+                    "urns"
+                  ],
+                  "properties": {
+                    "app": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "qualified_name": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    },
+                    "effects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "runtimeRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "urns": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "logic_urn": {
+                          "type": "string"
+                        },
+                        "input_schema_urn": {
+                          "type": "string"
+                        },
+                        "output_schema_urn": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "by_uri": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "app",
+                    "repository",
+                    "id",
+                    "qualified_name",
+                    "name",
+                    "uri",
+                    "effects",
+                    "runtimeRef",
+                    "tags",
+                    "urns"
+                  ],
+                  "properties": {
+                    "app": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "qualified_name": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    },
+                    "effects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "runtimeRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "urns": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "logic_urn": {
+                          "type": "string"
+                        },
+                        "input_schema_urn": {
+                          "type": "string"
+                        },
+                        "output_schema_urn": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "by_logical_name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "app",
+                    "repository",
+                    "id",
+                    "qualified_name",
+                    "name",
+                    "uri",
+                    "effects",
+                    "runtimeRef",
+                    "tags",
+                    "urns"
+                  ],
+                  "properties": {
+                    "app": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "qualified_name": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    },
+                    "effects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "runtimeRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "urns": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "logic_urn": {
+                          "type": "string"
+                        },
+                        "input_schema_urn": {
+                          "type": "string"
+                        },
+                        "output_schema_urn": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "by_qualified_name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "app",
+                    "repository",
+                    "id",
+                    "qualified_name",
+                    "name",
+                    "uri",
+                    "effects",
+                    "runtimeRef",
+                    "tags",
+                    "urns"
+                  ],
+                  "properties": {
+                    "app": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "qualified_name": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string"
+                    },
+                    "effects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "runtimeRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "urns": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "logic_urn": {
+                          "type": "string"
+                        },
+                        "input_schema_urn": {
+                          "type": "string"
+                        },
+                        "output_schema_urn": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "logical_name_collisions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "resolved_aliases": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "unresolved_logical_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gaps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "gap_code",
+                    "logical_name",
+                    "status"
+                  ],
+                  "properties": {
+                    "gap_code": {
+                      "type": "string",
+                      "enum": [
+                        "GAP-REG-CONFLICT",
+                        "GAP-REG-UNRESOLVED"
+                      ]
+                    },
+                    "logical_name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "CONFLICT",
+                        "UNRESOLVED"
+                      ]
+                    },
+                    "colliding_uris": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "resolution_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "authority": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          },
+          "default_version": {
+            "type": "string"
+          }
         }
       },
       "outputSchema": {
@@ -913,9 +2237,16 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.registry/operation-binding/v1alpha1"},
-          "binding_schema": {"const": "wellmanifest.registry/operation-binding/v1alpha1"},
-          "binding_count": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.registry/operation-binding/v1alpha1"
+          },
+          "binding_schema": {
+            "const": "wellmanifest.registry/operation-binding/v1alpha1"
+          },
+          "binding_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "bindings": {
             "type": "array",
             "items": {
@@ -933,16 +2264,48 @@
                 "uri"
               ],
               "properties": {
-                "logical_name": {"type": "string"},
-                "repository": {"type": "string"},
-                "process_urn": {"type": "string"},
-                "logic_urn": {"type": "string"},
-                "schema_urn": {"type": "string"},
-                "runtime_ref": {"type": ["string", "null"]},
-                "version": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "uri": {"type": ["string", "null"]},
-                "gap_code": {"type": ["string", "null"]}
+                "logical_name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "process_urn": {
+                  "type": "string"
+                },
+                "logic_urn": {
+                  "type": "string"
+                },
+                "schema_urn": {
+                  "type": "string"
+                },
+                "runtime_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "gap_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           },
@@ -951,22 +2314,50 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["gap_code", "logical_name", "status"],
+              "required": [
+                "gap_code",
+                "logical_name",
+                "status"
+              ],
               "properties": {
                 "gap_code": {
                   "type": "string",
-                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                  "enum": [
+                    "GAP-REG-CONFLICT",
+                    "GAP-REG-UNRESOLVED"
+                  ]
                 },
-                "logical_name": {"type": "string"},
-                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
-                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+                "logical_name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "CONFLICT",
+                    "UNRESOLVED"
+                  ]
+                },
+                "colliding_uris": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -975,18 +2366,66 @@
       "name": "compare_three_urn_resolvers",
       "uri": "proc://wellmanifest-uriprocess/compare-three-urn-resolvers/v1",
       "desc": "Compare uriprocess manifest resolution against wellmanifest/registry 3-URN binding validation rules.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/resolver_bridge.py:compare_three_urn_resolvers",
-      "tags": ["uriprocess", "registry", "parity", "atlas-r652-p3"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "parity",
+        "atlas-r652-p3"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["manifests"],
+        "required": [
+          "manifests"
+        ],
         "properties": {
-          "manifests": {"type": "array", "items": {"type": "object"}},
-          "required_logical_names": {"type": "array", "items": {"type": "string"}},
-          "default_version": {"type": "string"},
-          "registry_validator": {"type": ["object", "null"]}
+          "manifests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null",
+                  "array",
+                  "object"
+                ]
+              }
+            }
+          },
+          "required_logical_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default_version": {
+            "type": "string"
+          },
+          "registry_validator": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1010,30 +2449,73 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/resolver-parity/v1"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "uriprocess_status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "uriprocess_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "registry_valid_count": {"type": "integer", "minimum": 0},
-          "registry_invalid_count": {"type": "integer", "minimum": 0},
+          "schema": {
+            "const": "wellmanifest.uriprocess/resolver-parity/v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "uriprocess_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "uriprocess_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "registry_valid_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "registry_invalid_count": {
+            "type": "integer",
+            "minimum": 0
+          },
           "binding_findings": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["logical_name", "uri", "findings"],
+              "required": [
+                "logical_name",
+                "uri",
+                "findings"
+              ],
               "properties": {
-                "logical_name": {"type": "string"},
-                "uri": {"type": ["string", "null"]},
+                "logical_name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "findings": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["code", "detail"],
+                    "required": [
+                      "code",
+                      "detail"
+                    ],
                     "properties": {
-                      "code": {"type": "string"},
-                      "detail": {"type": "string"}
+                      "code": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      }
                     }
                   }
                 }
@@ -1045,10 +2527,17 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["code", "detail"],
+              "required": [
+                "code",
+                "detail"
+              ],
               "properties": {
-                "code": {"type": "string"},
-                "detail": {"type": "string"}
+                "code": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -1057,15 +2546,35 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["gap_code", "logical_name", "status"],
+              "required": [
+                "gap_code",
+                "logical_name",
+                "status"
+              ],
               "properties": {
                 "gap_code": {
                   "type": "string",
-                  "enum": ["GAP-REG-CONFLICT", "GAP-REG-UNRESOLVED"]
+                  "enum": [
+                    "GAP-REG-CONFLICT",
+                    "GAP-REG-UNRESOLVED"
+                  ]
                 },
-                "logical_name": {"type": "string"},
-                "status": {"type": "string", "enum": ["CONFLICT", "UNRESOLVED"]},
-                "colliding_uris": {"type": "array", "items": {"type": "string"}}
+                "logical_name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "CONFLICT",
+                    "UNRESOLVED"
+                  ]
+                },
+                "colliding_uris": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
@@ -1086,24 +2595,67 @@
                 "uri"
               ],
               "properties": {
-                "logical_name": {"type": "string"},
-                "repository": {"type": "string"},
-                "process_urn": {"type": "string"},
-                "logic_urn": {"type": "string"},
-                "schema_urn": {"type": "string"},
-                "runtime_ref": {"type": ["string", "null"]},
-                "version": {"type": "string"},
-                "effects": {"type": "array", "items": {"type": "string"}},
-                "uri": {"type": ["string", "null"]},
-                "gap_code": {"type": ["string", "null"]}
+                "logical_name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "process_urn": {
+                  "type": "string"
+                },
+                "logic_urn": {
+                  "type": "string"
+                },
+                "schema_urn": {
+                  "type": "string"
+                },
+                "runtime_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "gap_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           },
-          "parity_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "parity_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1112,18 +2664,75 @@
       "name": "qualify_synthetic_invocations",
       "uri": "proc://wellmanifest-uriprocess/qualify-synthetic-invocations/v1",
       "desc": "Run bounded synthetic invocations for read-only DockURI manifest operations and distinguish callable from invoked states.",
-      "effects": ["read"],
+      "effects": [
+        "read"
+      ],
       "runtimeRef": "operations/resolver_bridge.py:qualify_synthetic_invocations",
-      "tags": ["uriprocess", "qualification", "synthetic", "atlas-r652-p3"],
+      "tags": [
+        "uriprocess",
+        "qualification",
+        "synthetic",
+        "atlas-r652-p3"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["manifest", "cases"],
+        "required": [
+          "manifest",
+          "cases"
+        ],
         "properties": {
-          "manifest": {"type": "object"},
-          "cases": {"type": "object"},
-          "base_dir": {"type": ["string", "null"]},
-          "callable_resolver": {"type": ["object", "null"]}
+          "manifest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "cases": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          },
+          "base_dir": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "callable_resolver": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1146,24 +2755,66 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/invocation-qualification/v1"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "operation_count": {"type": "integer", "minimum": 0},
-          "callable_count": {"type": "integer", "minimum": 0},
-          "invoked_pass_count": {"type": "integer", "minimum": 0},
-          "invoked_error_count": {"type": "integer", "minimum": 0},
-          "callable_only_count": {"type": "integer", "minimum": 0},
-          "blocked_count": {"type": "integer", "minimum": 0},
-          "error": {"type": "string"},
+          "schema": {
+            "const": "wellmanifest.uriprocess/invocation-qualification/v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "operation_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "callable_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invoked_pass_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invoked_error_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "callable_only_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocked_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error": {
+            "type": "string"
+          },
           "results": {
             "type": "array",
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["id", "status"],
+              "required": [
+                "id",
+                "status"
+              ],
               "properties": {
-                "id": {"type": ["string", "null"]},
-                "runtimeRef": {"type": ["string", "null"]},
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "runtimeRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "status": {
                   "type": "string",
                   "enum": [
@@ -1175,16 +2826,31 @@
                     "synthetic_invoked_pass"
                   ]
                 },
-                "error_type": {"type": "string"},
-                "error_message": {"type": "string"}
+                "error_type": {
+                  "type": "string"
+                },
+                "error_message": {
+                  "type": "string"
+                }
               }
             }
           },
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1193,15 +2859,254 @@
       "name": "render_three_urn_parity_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-three-urn-parity-markdown/v1",
       "desc": "Render a 3-URN resolver parity report as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/resolver_parity_markdown.py:render_three_urn_parity_markdown",
-      "tags": ["uriprocess", "registry", "parity", "markdown", "atlas-r666"],
+      "tags": [
+        "uriprocess",
+        "registry",
+        "parity",
+        "markdown",
+        "atlas-r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "status",
+              "uriprocess_status",
+              "uriprocess_digest",
+              "registry_valid_count",
+              "registry_invalid_count",
+              "binding_findings",
+              "divergences",
+              "gaps",
+              "bindings",
+              "parity_digest",
+              "authority",
+              "auto_import",
+              "execution_allowed",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "wellmanifest.uriprocess/resolver-parity/v1"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "UNKNOWN",
+                  "FAIL"
+                ]
+              },
+              "uriprocess_status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "UNKNOWN",
+                  "FAIL"
+                ]
+              },
+              "uriprocess_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "registry_valid_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "registry_invalid_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "binding_findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "logical_name",
+                    "uri",
+                    "findings"
+                  ],
+                  "properties": {
+                    "logical_name": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "code",
+                          "detail"
+                        ],
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "divergences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "detail"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "gaps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "gap_code",
+                    "logical_name",
+                    "status"
+                  ],
+                  "properties": {
+                    "gap_code": {
+                      "type": "string",
+                      "enum": [
+                        "GAP-REG-CONFLICT",
+                        "GAP-REG-UNRESOLVED"
+                      ]
+                    },
+                    "logical_name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "CONFLICT",
+                        "UNRESOLVED"
+                      ]
+                    },
+                    "colliding_uris": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "bindings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "logical_name",
+                    "repository",
+                    "process_urn",
+                    "logic_urn",
+                    "schema_urn",
+                    "runtime_ref",
+                    "version",
+                    "effects",
+                    "uri"
+                  ],
+                  "properties": {
+                    "logical_name": {
+                      "type": "string"
+                    },
+                    "repository": {
+                      "type": "string"
+                    },
+                    "process_urn": {
+                      "type": "string"
+                    },
+                    "logic_urn": {
+                      "type": "string"
+                    },
+                    "schema_urn": {
+                      "type": "string"
+                    },
+                    "runtime_ref": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "effects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "uri": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "gap_code": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "parity_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "authority": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1220,16 +3125,43 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/resolver-parity-markdown/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "parity_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/resolver-parity-markdown/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "parity_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1238,15 +3170,141 @@
       "name": "render_synthetic_invocation_qualification_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-synthetic-invocation-qualification-markdown/v1",
       "desc": "Render a synthetic invocation qualification report as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/resolver_parity_markdown.py:render_synthetic_invocation_qualification_markdown",
-      "tags": ["uriprocess", "qualification", "markdown", "atlas-r666"],
+      "tags": [
+        "uriprocess",
+        "qualification",
+        "markdown",
+        "atlas-r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "status",
+              "operation_count",
+              "callable_count",
+              "invoked_pass_count",
+              "invoked_error_count",
+              "callable_only_count",
+              "blocked_count",
+              "results",
+              "report_digest",
+              "authority",
+              "auto_import",
+              "execution_allowed",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "wellmanifest.uriprocess/invocation-qualification/v1"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "UNKNOWN",
+                  "FAIL"
+                ]
+              },
+              "operation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "callable_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "invoked_pass_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "invoked_error_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "callable_only_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "blocked_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "error": {
+                "type": "string"
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "status"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "runtimeRef": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "blocked_unsafe_effect",
+                        "missing_callable",
+                        "signature_mismatch",
+                        "callable_only_not_invoked",
+                        "synthetic_invoked_error",
+                        "synthetic_invoked_pass"
+                      ]
+                    },
+                    "error_type": {
+                      "type": "string"
+                    },
+                    "error_message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "authority": {
+                "const": false
+              },
+              "auto_import": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1265,16 +3323,43 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/invocation-qualification-markdown/v1"},
-          "valid": {"type": "boolean"},
-          "status": {"type": "string", "enum": ["PASS", "UNKNOWN", "FAIL"]},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "authority": {"const": false},
-          "auto_import": {"const": false},
-          "execution_allowed": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/invocation-qualification-markdown/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "UNKNOWN",
+              "FAIL"
+            ]
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "authority": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1283,15 +3368,232 @@
       "name": "render_process_contract_graph_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-process-contract-graph-markdown/v1",
       "desc": "Render a verified process contract graph as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/process_profile_markdown.py:render_process_contract_graph_markdown",
-      "tags": ["uriprocess", "profile", "dag", "markdown", "atlas-r666"],
+      "tags": [
+        "uriprocess",
+        "profile",
+        "dag",
+        "markdown",
+        "atlas-r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "valid",
+              "node_count",
+              "edge_count",
+              "topological_order",
+              "nodes",
+              "edges",
+              "graph_digest",
+              "metadata_only",
+              "executed",
+              "execution_allowed",
+              "acceptance_granted",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uriprocess.contract-graph-profile/v1"
+              },
+              "valid": {
+                "const": true
+              },
+              "node_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "edge_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "topological_order": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "schema",
+                    "valid",
+                    "uri",
+                    "inputs_urn",
+                    "logic_urn",
+                    "outputs_urn",
+                    "runtimeRef",
+                    "contract_version",
+                    "artifact_digest",
+                    "profile_digest",
+                    "metadata_only",
+                    "executed",
+                    "execution_allowed",
+                    "acceptance_granted",
+                    "production_gate"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "schema": {
+                      "const": "uriprocess.contract-profile/v1"
+                    },
+                    "valid": {
+                      "const": true
+                    },
+                    "uri": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "inputs_urn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "logic_urn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "outputs_urn": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "runtimeRef": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "version"
+                          ],
+                          "properties": {
+                            "ref": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "version": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "mode": {
+                              "type": "string"
+                            },
+                            "execution_allowed": {
+                              "const": false
+                            }
+                          },
+                          "additionalProperties": {
+                            "type": [
+                              "string",
+                              "number",
+                              "integer",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "contract_version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "artifact_digest": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "profile_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "metadata_only": {
+                      "const": true
+                    },
+                    "executed": {
+                      "const": false
+                    },
+                    "execution_allowed": {
+                      "const": false
+                    },
+                    "acceptance_granted": {
+                      "const": false
+                    },
+                    "production_gate": {
+                      "const": "HOLD"
+                    }
+                  }
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "graph_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "metadata_only": {
+                "const": true
+              },
+              "executed": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1312,18 +3614,46 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/process-contract-graph-markdown/v1"},
-          "valid": {"type": "boolean"},
-          "node_count": {"type": "integer", "minimum": 0},
-          "edge_count": {"type": "integer", "minimum": 0},
-          "graph_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "metadata_only": {"const": true},
-          "executed": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/process-contract-graph-markdown/v1"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "node_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "edge_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "graph_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "metadata_only": {
+            "const": true
+          },
+          "executed": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1332,15 +3662,142 @@
       "name": "render_process_contract_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-process-contract-markdown/v1",
       "desc": "Render a verified 3-URN process contract profile as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/process_profile_markdown.py:render_process_contract_markdown",
-      "tags": ["uriprocess", "profile", "markdown", "atlas-r666"],
+      "tags": [
+        "uriprocess",
+        "profile",
+        "markdown",
+        "atlas-r666"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "valid",
+              "uri",
+              "inputs_urn",
+              "logic_urn",
+              "outputs_urn",
+              "runtimeRef",
+              "contract_version",
+              "artifact_digest",
+              "profile_digest",
+              "metadata_only",
+              "executed",
+              "execution_allowed",
+              "acceptance_granted",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "uriprocess.contract-profile/v1"
+              },
+              "valid": {
+                "const": true
+              },
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logic_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputs_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "runtimeRef": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "version"
+                    ],
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "version": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mode": {
+                        "type": "string"
+                      },
+                      "execution_allowed": {
+                        "const": false
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "number",
+                        "integer",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "contract_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "artifact_digest": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "profile_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "metadata_only": {
+                "const": true
+              },
+              "executed": {
+                "const": false
+              },
+              "execution_allowed": {
+                "const": false
+              },
+              "acceptance_granted": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1360,17 +3817,41 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/process-contract-markdown/v1"},
-          "valid": {"const": true},
-          "uri": {"type": "string"},
-          "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "metadata_only": {"const": true},
-          "executed": {"const": false},
-          "execution_allowed": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/process-contract-markdown/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "uri": {
+            "type": "string"
+          },
+          "profile_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "metadata_only": {
+            "const": true
+          },
+          "executed": {
+            "const": false
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1379,15 +3860,138 @@
       "name": "render_registry_gap_report_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-registry-gap-report-markdown/v1",
       "desc": "Render a 3-URN registry gap report as deterministic read-only Markdown after schema, count, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/urn_binding_markdown.py:render_registry_gap_report_markdown",
-      "tags": ["uriprocess", "urn-binding", "markdown", "atlas-r667"],
+      "tags": [
+        "uriprocess",
+        "urn-binding",
+        "markdown",
+        "atlas-r667"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "status",
+              "total",
+              "resolved_count",
+              "unresolved_count",
+              "invalid_count",
+              "entries",
+              "findings",
+              "report_digest",
+              "execution_authority",
+              "publication_authority",
+              "production_verified",
+              "production_gate"
+            ],
+            "properties": {
+              "schema": {
+                "const": "wellmanifest.uriprocess/registry-gap-report/v1"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "GAP_REQUIRED",
+                  "INVALID"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolved_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unresolved_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "invalid_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "logical_name",
+                    "state",
+                    "missing_fields",
+                    "errors"
+                  ],
+                  "properties": {
+                    "logical_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "RESOLVED",
+                        "GAP_UNRESOLVED",
+                        "INVALID"
+                      ]
+                    },
+                    "missing_fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "binding_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "execution_authority": {
+                "const": false
+              },
+              "publication_authority": {
+                "const": false
+              },
+              "production_verified": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1408,18 +4012,50 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/registry-gap-report-markdown/v1"},
-          "valid": {"const": true},
-          "status": {"type": "string", "enum": ["COMPLETE", "GAP_REQUIRED", "INVALID"]},
-          "total": {"type": "integer", "minimum": 0},
-          "report_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "execution_authority": {"const": false},
-          "publication_authority": {"const": false},
-          "production_verified": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/registry-gap-report-markdown/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "GAP_REQUIRED",
+              "INVALID"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "execution_authority": {
+            "const": false
+          },
+          "publication_authority": {
+            "const": false
+          },
+          "production_verified": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1428,15 +4064,95 @@
       "name": "render_process_binding_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-process-binding-markdown/v1",
       "desc": "Render a validated 3-URN process binding as deterministic read-only Markdown after schema, digest, HOLD, and hygiene validation.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/urn_binding_markdown.py:render_process_binding_markdown",
-      "tags": ["uriprocess", "urn-binding", "markdown", "atlas-r668"],
+      "tags": [
+        "uriprocess",
+        "urn-binding",
+        "markdown",
+        "atlas-r668"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["report"],
+        "required": [
+          "report"
+        ],
         "properties": {
-          "report": {"type": "object"}
+          "report": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "valid",
+              "process_uri",
+              "scheme",
+              "inputs_urn",
+              "logic_urn",
+              "outputs_urn",
+              "runtime_ref",
+              "contract_version",
+              "execution_authority",
+              "publication_authority",
+              "production_verified",
+              "production_gate",
+              "binding_digest"
+            ],
+            "properties": {
+              "schema": {
+                "const": "wellmanifest.uriprocess/urn-binding/v1"
+              },
+              "valid": {
+                "const": true
+              },
+              "process_uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scheme": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "logic_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputs_urn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "runtime_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contract_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "execution_authority": {
+                "const": false
+              },
+              "publication_authority": {
+                "const": false
+              },
+              "production_verified": {
+                "const": false
+              },
+              "production_gate": {
+                "const": "HOLD"
+              },
+              "binding_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1456,17 +4172,41 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/urn-binding-markdown/v1"},
-          "valid": {"const": true},
-          "process_uri": {"type": "string"},
-          "binding_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "execution_authority": {"const": false},
-          "publication_authority": {"const": false},
-          "production_verified": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/urn-binding-markdown/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "process_uri": {
+            "type": "string"
+          },
+          "binding_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "execution_authority": {
+            "const": false
+          },
+          "publication_authority": {
+            "const": false
+          },
+          "production_verified": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     },
@@ -1475,15 +4215,37 @@
       "name": "render_uri_invocation_markdown",
       "uri": "proc://wellmanifest-uriprocess/render-uri-invocation-markdown/v1",
       "desc": "Render a validated uriprocess.invocation/v1 envelope as deterministic read-only Markdown after schema and hygiene checks.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "operations/uri_contract_markdown.py:render_uri_invocation_markdown",
-      "tags": ["uriprocess", "uri-contract", "markdown", "atlas-r668"],
+      "tags": [
+        "uriprocess",
+        "uri-contract",
+        "markdown",
+        "atlas-r668"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["invocation"],
+        "required": [
+          "invocation"
+        ],
         "properties": {
-          "invocation": {"type": "object"}
+          "invocation": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null",
+                "array",
+                "object"
+              ]
+            }
+          }
         }
       },
       "outputSchema": {
@@ -1503,17 +4265,41 @@
           "production_gate"
         ],
         "properties": {
-          "schema": {"const": "wellmanifest.uriprocess/uri-invocation-markdown/v1"},
-          "valid": {"const": true},
-          "uri": {"type": "string"},
-          "payload_mode": {"type": "string"},
-          "record_count": {"type": "integer", "minimum": 0},
-          "markdown_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-          "markdown": {"type": "string"},
-          "execution_allowed": {"const": false},
-          "auto_import": {"const": false},
-          "acceptance_granted": {"const": false},
-          "production_gate": {"const": "HOLD"}
+          "schema": {
+            "const": "wellmanifest.uriprocess/uri-invocation-markdown/v1"
+          },
+          "valid": {
+            "const": true
+          },
+          "uri": {
+            "type": "string"
+          },
+          "payload_mode": {
+            "type": "string"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "markdown_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "execution_allowed": {
+            "const": false
+          },
+          "auto_import": {
+            "const": false
+          },
+          "acceptance_granted": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          }
         }
       }
     }
